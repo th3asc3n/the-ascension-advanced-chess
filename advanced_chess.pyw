@@ -44,7 +44,7 @@ import chess.engine
 # The Ascension Advanced Chess: offline ECO lessons, compact history and automatic game endings.
 # The matching 5.2.3 source was recovered from the user's rebuild kit.
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 APP_TITLE = f"The Ascension Advanced Chess v{VERSION}"
 APP_COPYRIGHT = "© 2026 The Ascension"
 

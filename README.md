@@ -1,4 +1,4 @@
-# The Ascension Advanced Chess v1.1.1
+# The Ascension Advanced Chess v1.1.2
 
 © 2026 The Ascension
 
@@ -8,7 +8,7 @@ copyable PGN history and optional 10+5 countdown clocks.
 
 ## Windows download
 
-Download the Windows ZIP from [The Ascension Advanced Chess releases](https://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.1).
+Download the Windows ZIP from [The Ascension Advanced Chess releases](https://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.2).
 Extract the entire ZIP, then launch **The Ascension Advanced Chess.exe**. Keep `_internal` beside it.
 Windows 10/11 x64 and the Microsoft Visual C++ v14 x64 runtime are required.
 Use the [official Microsoft runtime installer](https://aka.ms/vc14/vc_redist.x64.exe)
@@ -38,8 +38,10 @@ repetition are automatic. Tournament claim procedures are not simulated.
 
 Opening lessons support either side and continue normal play on the same board.
 Puzzles accept every proved mating solution and automatically advance after
-success. Show Hint / Show Solution loop demonstrations until a puzzle routine
-is selected. Games retains its panel while a setup or variant is played.
+success. In mate-in-two, the first Show Hint shows the move direction; the second
+replays the finish from the current position. Extra Hint clicks do not rewind
+replay. Mate-in-one hints and Show Solution loop demonstrations until a puzzle
+routine is selected. Games retains its panel while a setup or variant is played.
 
 The online directory is an experimental, local test fixture. Production online
 play and existing website sign-in are developed separately and are not enabled

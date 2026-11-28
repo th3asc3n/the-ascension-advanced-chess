@@ -55,7 +55,7 @@ def digest(path):
 
 def load_installed_code(settings_file=None):
     manifest = json.loads((ROOT / "BUILD_MANIFEST.json").read_text(encoding="utf-8"))
-    assert manifest["application"] == "The Ascension Advanced Chess v1.1.1"
+    assert manifest["application"] == "The Ascension Advanced Chess v1.1.2"
     assert digest(ROOT / "The Ascension Advanced Chess.exe") == manifest["exe_sha256"]
     for item in manifest["files"]:
         path = ROOT / item["path"]
@@ -87,7 +87,7 @@ def load_installed_code(settings_file=None):
     sys._MEIPASS = str(ROOT / "_internal")
     exec(marshal.loads(archive.extract("advanced_chess")), module.__dict__)
     assert pygame.display.get_driver() == "dummy"
-    assert module.VERSION == "1.1.1"
+    assert module.VERSION == "1.1.2"
     passed("Packaged application initializes without a desktop window")
     return module
 

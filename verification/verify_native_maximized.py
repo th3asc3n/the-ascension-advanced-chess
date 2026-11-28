@@ -106,7 +106,7 @@ try:
     @ENUMPROC
     def collect(hwnd,_):
         title=C.create_unicode_buffer(256);user32.GetWindowTextW(hwnd,title,256)
-        if title.value!="The Ascension Advanced Chess v1.1.1":return True
+        if title.value!="The Ascension Advanced Chess v1.1.2":return True
         pid=W.DWORD();user32.GetWindowThreadProcessId(hwnd,C.byref(pid))
         process=kernel32.OpenProcess(0x1000,False,pid.value)
         if not process:return True
@@ -140,11 +140,14 @@ try:
     if engine_path:
         deadline=time.monotonic()+20
         while time.monotonic()<deadline:
-            engine_pid=engine_descendant(pi.dwProcessId,Path(engine_path).resolve())
+            selected_engine=Path(engine_path)
+            if not selected_engine.is_absolute():
+                selected_engine=ROOT/selected_engine
+            engine_pid=engine_descendant(pi.dwProcessId,selected_engine.resolve())
             if engine_pid:break
             time.sleep(.1)
         assert engine_pid,"Normal application startup did not launch the saved engine"
-    report={"application":"The Ascension Advanced Chess v1.1.1","status":"passed",**confirmed,
+    report={"application":"The Ascension Advanced Chess v1.1.2","status":"passed",**confirmed,
             "exe_sha256":hashlib.sha256(EXE.read_bytes()).hexdigest().upper(),
             "test_desktop":name,"desktop_switched":False,"user_desktop_window_created":False,
             "desktop_input":False,"initial_show_command":1,

@@ -24,7 +24,7 @@ try:
     fixture.catalog = game.opening_catalog
     sys.modules["test_chess"] = fixture
     suite = unittest.TestSuite()
-    for name in ("test_rules", "test_advice", "test_hint_recovery", "test_preferences", "test_exchange_horizon", "test_upgrade", "test_online", "test_draw_cues", "test_strength_startup", "test_engine_paths"):
+    for name in ("test_rules", "test_advice", "test_hint_recovery", "test_preferences", "test_exchange_horizon", "test_upgrade", "test_online", "test_draw_cues", "test_strength_startup", "test_engine_paths", "test_puzzle_hints"):
         spec = importlib.util.spec_from_file_location("packaged_" + name, ROOT / "tests" / (name + ".py"))
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
@@ -41,7 +41,7 @@ try:
                 for table in getattr(resource, "StringTable", []):
                     strings.update({key.decode(): value.decode() for key, value in table.entries.items()})
         assert strings["ProductName"] == "The Ascension Advanced Chess"
-        assert strings["ProductVersion"] == "1.1.1"
+        assert strings["ProductVersion"] == "1.1.2"
         assert strings["LegalCopyright"] == "© 2026 The Ascension"
     report = {
         "application": game.APP_TITLE,

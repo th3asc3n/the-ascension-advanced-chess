@@ -73,7 +73,7 @@ def verify(game):
         game.reset_game()
         game.sound_on = False
         yield []
-        assert game.APP_TITLE == "The Ascension Advanced Chess v1.1.1"
+        assert game.APP_TITLE == "The Ascension Advanced Chess v1.1.2"
         assert game.APP_COPYRIGHT == "© 2026 The Ascension"
         passed("New title and copyright replace the old branding")
         yield from until(lambda: game.current_hint() is not None)
@@ -334,6 +334,35 @@ def verify(game):
             yield []
             assert game.current_puzzle is not puzzle and game.current_puzzle["type"] == "Mate in 1"
             passed("Puzzle solutions move on board, loop, resume solving and automatically load the next puzzle")
+            example = next(p for p in game.PUZZLES if p["type"] == "Mate in 2")
+            with patch.object(game, "choose_puzzle", return_value=example):
+                yield action("puzzle_mate2")
+            key = chess.Move.from_uci(next(iter(game.puzzle_coach.session.proof)))
+            yield drag(key)
+            for _ in range(40):
+                if len(game.board.move_stack) == 2:
+                    break
+                stamp[0] += .3
+                yield []
+            prefix = tuple(game.board.move_stack)
+            assert len(prefix) == 2
+            yield action("puzzle_hint")
+            assert not game.puzzle_coach.replay and game.puzzle_coach.cue
+            assert tuple(game.board.move_stack) == prefix
+            yield action("puzzle_hint")
+            assert game.puzzle_coach.replay and game.puzzle_coach.step == 2
+            yield action("puzzle_hint")
+            assert game.puzzle_coach.step == 2
+            for _ in range(20):
+                stamp[0] += .3
+                yield []
+                if game.board.is_checkmate():
+                    break
+            assert game.board.is_checkmate() and tuple(game.board.move_stack[:2]) == prefix
+            save("mate-two-second-hint-finish")
+            yield action("puzzle_mate2")
+            assert not game.puzzle_coach.replay and not game.puzzle_coach.hint_armed
+            passed("Mate-in-two second hint completes the current line without restarting it")
         finally:
             game.puzzle_coach.now = old_now
         yield action("back_main")

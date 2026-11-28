@@ -19,9 +19,11 @@ class PuzzleCoach:
         self.line_number = 0
         self.step = 0
         self.notation = ""
+        self.hint_armed = False
 
     def cancel(self):
         self.replay = False
+        self.hint_armed = False
         self.animation = self.cue = self.advance_at = None
 
     def loaded(self, puzzle, kind):
@@ -37,6 +39,7 @@ class PuzzleCoach:
             return False
         if not self.g["make_normal_move"](move):
             return False
+        self.cue = None
         self.session.played.append(move.uci())
         self.g["puzzle_progress"] = len(self.session.played)
         if self.g["board"].is_checkmate():
@@ -54,6 +57,7 @@ class PuzzleCoach:
         if reply:
             move = chess.Move.from_uci(reply)
             if self.g["make_normal_move"](move):
+                self.cue = None
                 self.session.played.append(reply)
                 self.g["puzzle_progress"] = len(self.session.played)
 
@@ -71,13 +75,30 @@ class PuzzleCoach:
     def start(self, hint=False):
         if not self.session:
             return
+        # Further Hint clicks must not rewind an in-progress demonstration.
+        if hint and self.replay:
+            return
+        sequence = list(lines(self.g["current_puzzle"]))
+        prefix = tuple(move.uci() for move in self.g["board"].move_stack)
+        matching = next((i for i, line in enumerate(sequence)
+                         if len(prefix) < len(line) and tuple(line[:len(prefix)]) == prefix), None)
+        if (hint and self.g["current_puzzle"]["type"] == "Mate in 2"
+                and not self.hint_armed and matching is not None):
+            self.cue = chess.Move.from_uci(sequence[matching][len(prefix)])
+            self.hint_armed = True
+            self.notation = "Hint: " + self.g["board"].san(self.cue) + " · Show Hint again to replay the finish."
+            self.g["set_message"](self.notation)
+            return
+        resume = hint and matching is not None
         self.cancel()
-        self.sequence = list(lines(self.g["current_puzzle"]))
-        self.line_number = self.step = 0
+        self.sequence = sequence
+        self.line_number = matching if resume else 0
+        self.step = len(prefix) if resume else 0
         self.replay = True
         self.hint = hint
         self.notation = ""
-        self.restore()
+        if not resume:
+            self.restore()
         self.next_at = self.now()
 
     def tick(self):

@@ -1,4 +1,4 @@
-The Ascension Advanced Chess v1.1.1
+The Ascension Advanced Chess v1.1.2
 © 2026 The Ascension
 
 Read README.md to play or migrate settings, ENGINE_GUIDE.md for optional engines,

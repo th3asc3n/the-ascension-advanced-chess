@@ -14,7 +14,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 STAGING = ROOT / ".build"
 
 
@@ -38,14 +38,14 @@ def build():
     run([sys.executable, ROOT / "tests" / "run_tests.py"])
     metadata = STAGING / "windows_version.txt"
     metadata.write_text('''VSVersionInfo(
-  ffi=FixedFileInfo(filevers=(1,1,1,0), prodvers=(1,1,1,0), mask=0x3f,
+  ffi=FixedFileInfo(filevers=(1,1,2,0), prodvers=(1,1,2,0), mask=0x3f,
                    flags=0, OS=0x40004, fileType=1, subtype=0, date=(0,0)),
   kids=[StringFileInfo([StringTable('040904B0', [
     StringStruct('FileDescription', 'The Ascension Advanced Chess'),
-    StringStruct('FileVersion', '1.1.1'),
+    StringStruct('FileVersion', '1.1.2'),
     StringStruct('ProductName', 'The Ascension Advanced Chess'),
     StringStruct('LegalCopyright', '© 2026 The Ascension'),
-    StringStruct('ProductVersion', '1.1.1'),
+    StringStruct('ProductVersion', '1.1.2'),
     StringStruct('OriginalFilename', 'The Ascension Advanced Chess.exe')])]),
     VarFileInfo([VarStruct('Translation', [1033,1200])])])
 ''', encoding="utf-8")

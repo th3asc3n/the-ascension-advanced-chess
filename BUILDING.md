@@ -1,4 +1,4 @@
-# Building The Ascension Advanced Chess v1.1.1
+# Building The Ascension Advanced Chess v1.1.2
 
 ## Rebuild the Windows app
 

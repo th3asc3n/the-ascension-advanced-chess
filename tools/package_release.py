@@ -7,14 +7,14 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "The Ascension Advanced Chess"
-PREFIX = "the-ascension-advanced-chess-v1.1.1"
+PREFIX = "the-ascension-advanced-chess-v1.1.2"
 OUT = ROOT / "dist"
 WINDOWS = OUT / (PREFIX + "-windows-x64")
 assert WINDOWS.resolve().parent == OUT.resolve() and OUT.resolve().parent == ROOT.resolve()
 if WINDOWS.exists():
     previous = WINDOWS / "RELEASE_MANIFEST.json"
     assert previous.is_file(), "Refusing to replace an unrecognized output directory"
-    assert json.loads(previous.read_text(encoding="utf-8"))["application"] == NAME + " v1.1.1"
+    assert json.loads(previous.read_text(encoding="utf-8"))["application"] == NAME + " v1.1.2"
     assert not WINDOWS.is_symlink() and not WINDOWS.is_junction()
     shutil.rmtree(WINDOWS)  # Only this verified, generated directory under ROOT/dist.
 WINDOWS.mkdir(parents=True, exist_ok=True)
@@ -33,7 +33,7 @@ def copy(source, relative):
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(source, target)
 
-assert MANIFEST["application"] == NAME + " v1.1.1"
+assert MANIFEST["application"] == NAME + " v1.1.2"
 assert digest(ROOT / (NAME + ".exe")).upper() == MANIFEST["exe_sha256"]
 for item in MANIFEST["files"]:
     relative = Path(item["path"])
@@ -50,7 +50,7 @@ for path in (ROOT / "LICENSES").rglob("*"):
         copy(path, path.relative_to(ROOT))
 (WINDOWS / "SOURCE.txt").write_text(
     "Complete corresponding source, tests, build scripts, dependency source archives and notices:\n"
-    "https://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.1\n"
+    "https://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.2\n"
     f"Download {PREFIX}-source.zip from that same release alongside this Windows ZIP.\n"
     "Source is offered at no additional charge. GPL rights and upstream terms are in LICENSE and LICENSES.\n",
     encoding="utf-8")

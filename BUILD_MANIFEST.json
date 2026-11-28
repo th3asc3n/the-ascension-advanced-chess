@@ -1,10 +1,10 @@
 {
-  "application": "The Ascension Advanced Chess v1.1.1",
+  "application": "The Ascension Advanced Chess v1.1.2",
   "copyright": "\u00a9 2026 The Ascension",
   "build_mode": "PyInstaller onedir + windowed + noupx (unsigned)",
-  "built_at_utc": "2026-11-28T13:24:05.397791+00:00",
-  "source_sha256": "AEEEF52C608B506B65C6DC20F271DF4BB9A13CD4E1400DB8EA02DCB6A1EB8DBA",
-  "exe_sha256": "DF1EB09452B15A5240C0762CDADFB504285B741FDECDCD8C9A89F61E12554E16",
+  "built_at_utc": "2026-11-28T14:00:28.927538+00:00",
+  "source_sha256": "397445CAFA0FCC0C4B3E1CE82CDCD5096C47D0EC20A7C4C5DF904E6058339962",
+  "exe_sha256": "61194ECB40BD7FC4DA5BA32EDDCBA9AB8CBB775BE25FBCD52D63C1FC6D555812",
   "windows_subsystem": "GUI (no console)",
   "opening_data_commit": "48a8c0e733facfdc9a3723fe882e51ec28014074",
   "packages": {
@@ -4907,7 +4907,7 @@
     {
       "path": "_internal/base_library.zip",
       "size": 1394480,
-      "sha256": "D57FE9E0A60A1484264508A6FB890FD5D80A8D2CBF8AE3059DD2444580B96012"
+      "sha256": "AEA8E6AD27EEBAD8CA93DEB8D69A62AC3A3F0615A2FA989D549D6DBFEFFA3E39"
     },
     {
       "path": "_internal/data/a.tsv",
@@ -6967,12 +6967,12 @@
     {
       "path": "advanced_chess.pyw",
       "size": 87730,
-      "sha256": "AEEEF52C608B506B65C6DC20F271DF4BB9A13CD4E1400DB8EA02DCB6A1EB8DBA"
+      "sha256": "397445CAFA0FCC0C4B3E1CE82CDCD5096C47D0EC20A7C4C5DF904E6058339962"
     },
     {
       "path": "build_windows.py",
       "size": 6417,
-      "sha256": "1B6C26B7C2FAAD330BE0A2306D03A59EF41461B91B916F6A52D9788C3251E2F3"
+      "sha256": "973012D47F49841F09BCBFE9D7089B6047073F682099398CD1D9FDBBF53C51DF"
     },
     {
       "path": "chess_panels.py",
@@ -7091,8 +7091,8 @@
     },
     {
       "path": "puzzle_coach.py",
-      "size": 4509,
-      "sha256": "7D951BC317C5F8282EBB4880E3AD0F8C7B2E49FE568DB6AFE45D7B72FCF8FBB8"
+      "size": 5586,
+      "sha256": "D40716EB0BDCADF5EED5B7AB13D5023C3D24AC2E87912785AD7DBF7B67A2CF3B"
     },
     {
       "path": "puzzle_training.py",
@@ -7106,8 +7106,8 @@
     },
     {
       "path": "The Ascension Advanced Chess.exe",
-      "size": 3331310,
-      "sha256": "DF1EB09452B15A5240C0762CDADFB504285B741FDECDCD8C9A89F61E12554E16"
+      "size": 3332257,
+      "sha256": "61194ECB40BD7FC4DA5BA32EDDCBA9AB8CBB775BE25FBCD52D63C1FC6D555812"
     },
     {
       "path": "TODO.txt",
