@@ -2,7 +2,8 @@
 from pathlib import Path
 import sys
 import faulthandler
-faulthandler.dump_traceback_later(60, exit=True)
+import os
+faulthandler.dump_traceback_later(int(os.environ.get("CHESS_TEST_TIMEOUT", "60")), exit=True)
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]

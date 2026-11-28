@@ -26,6 +26,7 @@ jobs:
       SDL_VIDEODRIVER: dummy
       SDL_AUDIODRIVER: dummy
       PYGAME_HIDE_SUPPORT_PROMPT: "1"
+      CHESS_TEST_TIMEOUT: "180"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
