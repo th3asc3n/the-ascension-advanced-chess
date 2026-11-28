@@ -11,7 +11,11 @@ if "--native-report" in sys.argv:
 import native_game as game
 
 if "--native-report" in sys.argv:
-    from native_smoke import verify
-    verify(game,folder,restart="--restart-check" in sys.argv)
+    if "--native-window-check" in sys.argv:
+        from native_smoke import verify_window
+        verify_window(game,folder)
+    else:
+        from native_smoke import verify
+        verify(game,folder,restart="--restart-check" in sys.argv)
 else:
     game.run()

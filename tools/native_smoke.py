@@ -8,6 +8,24 @@ import types
 from unittest.mock import patch
 
 
+def verify_window(game,out):
+    """Create only owned windows on the remote runner's real/virtual display."""
+    import pygame
+    import tkinter
+    try:
+        assert pygame.display.get_driver()!='dummy'
+        root=tkinter.Tk();root.withdraw();root.update_idletasks()
+        version=root.tk.call('info','patchlevel')
+        root.destroy()
+        for _ in range(20):
+            pygame.event.pump();game.draw_game();time.sleep(.025)
+        pygame.image.save(game.screen,str(out/'native-window.png'))
+        (out/'native-window.json').write_text(json.dumps({'status':'passed','video_driver':pygame.display.get_driver(),
+            'tk_version':version,'native_window_created':True,'picker_toolkit_loaded':True,'user_computer_used':False},indent=2),encoding='utf-8')
+    finally:
+        game.stop_stockfish();game.analysis_pool.shutdown(wait=True,cancel_futures=True);pygame.quit()
+
+
 def verify(game,out,restart=False):
     import chess
     import pygame

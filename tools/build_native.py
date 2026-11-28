@@ -48,6 +48,13 @@ def build():
     env=dict(os.environ,SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy',PYGAME_HIDE_SUPPORT_PROMPT='1')
     run(executable,'--native-report',reportdir,'--engine-fixture',engine,env=env)
     run(executable,'--native-report',reportdir,'--restart-check',env=env)
+    window_env=dict(env,SDL_VIDEODRIVER='cocoa' if sys.platform=='darwin' else 'x11')
+    window_command=[executable,'--native-report',reportdir,'--native-window-check']
+    if sys.platform=='linux':
+        if not shutil.which('xvfb-run'):
+            raise RuntimeError('xvfb-run is required for the Linux native-window check')
+        window_command=['xvfb-run','-a',*window_command]
+    run(*window_command,env=window_env)
     report=json.loads((reportdir/'report.json').read_text(encoding='utf-8'))
     assert report['status']=='passed'
     assert json.loads((reportdir/'restart.json').read_text(encoding='utf-8'))['status']=='passed'
@@ -99,7 +106,9 @@ def build():
                'pygame':pygame.version.ver,'sdl':pygame.get_sdl_version(),'sdl_image':pygame.image.get_sdl_image_version(),
                'sdl_ttf':pygame.font.get_sdl_ttf_version(),'sdl_mixer':pygame.mixer.get_sdl_mixer_version(),
                'packages':{n:importlib.metadata.version(n) for n in ('pygame-ce','chess','pyinstaller')},
-               'runtime_libraries':libraries,'system_packages':system_packages,'native_checks':report['checks'],'personal_settings_or_engines_bundled':False}
+               'runtime_libraries':libraries,'system_packages':system_packages,'native_checks':report['checks'],
+               'native_window_check':json.loads((reportdir/'native-window.json').read_text(encoding='utf-8')),
+               'personal_settings_or_engines_bundled':False}
     (OUT/(prefix+'.json')).write_text(json.dumps(inventory,indent=2),encoding='utf-8')
     shutil.copytree(reportdir,OUT/(prefix+'-checks'),dirs_exist_ok=True,ignore=shutil.ignore_patterns('settings.json'))
     print(json.dumps({k:v for k,v in inventory.items() if k not in ('runtime_libraries','native_checks')},indent=2),flush=True)
