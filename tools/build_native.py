@@ -35,7 +35,22 @@ def build():
           '--add-data',str(ROOT/'data')+os.pathsep+'data',source/'native_entry.py']
     if sys.platform=='darwin':
         args[3:3]=['--windowed','--osx-bundle-identifier','biz.theascension.advancedchess']
-    run(*args)
+        spec_args=[];skip=False
+        for argument in args[3:]:
+            if skip:skip=False;continue
+            if argument in ('--distpath','--workpath'):skip=True;continue
+            if argument in ('--noconfirm','--clean'):continue
+            spec_args.append(argument)
+        run(sys.executable,'-m','PyInstaller.utils.cliutils.makespec',*spec_args)
+        spec=WORK/(NAME+'.spec')
+        text=spec.read_text(encoding='utf-8')
+        needle="bundle_identifier='biz.theascension.advancedchess',"
+        assert needle in text
+        text=text.replace(needle,needle+"\n    version='1.1.2',\n    info_plist={'CFBundleVersion':'1.1.2','NSHumanReadableCopyright':'© 2026 The Ascension'},")
+        spec.write_text(text,encoding='utf-8')
+        run(sys.executable,'-m','PyInstaller','--noconfirm','--clean','--distpath',WORK/'dist','--workpath',WORK/'work',spec)
+    else:
+        run(*args)
     # A genuine compiled external UCI fixture checks executable permissions/cwd.
     run(sys.executable,'-m','PyInstaller','--noconfirm','--clean','--onefile','--name','Resource UCI Fixture',
         '--distpath',WORK/'fixture-dist','--workpath',WORK/'fixture-work','--specpath',WORK,ROOT/'tests/fixtures/resource_uci_engine.py')
@@ -44,6 +59,11 @@ def build():
     engine.chmod(0o755);(fixture/'engine.cfg').write_text('resource-folder-ok',encoding='utf-8')
     bundle=WORK/'dist'/(NAME+'.app' if sys.platform=='darwin' else NAME)
     executable=bundle/('Contents/MacOS/'+NAME if sys.platform=='darwin' else NAME)
+    if sys.platform=='darwin':
+        import plistlib
+        metadata=plistlib.loads((bundle/'Contents/Info.plist').read_bytes())
+        assert metadata['CFBundleShortVersionString']==metadata['CFBundleVersion']=='1.1.2'
+        assert metadata['NSHumanReadableCopyright']=='© 2026 The Ascension'
     reportdir=WORK/'checks'
     env=dict(os.environ,SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy',PYGAME_HIDE_SUPPORT_PROMPT='1')
     run(executable,'--native-report',reportdir,'--engine-fixture',engine,env=env)
