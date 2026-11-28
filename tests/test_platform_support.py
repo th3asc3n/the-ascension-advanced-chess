@@ -21,7 +21,7 @@ class NativePlatformTests(unittest.TestCase):
         with patch.object(sys,'platform','darwin'):
             self.assertEqual(platform_support.preference_file(),Path.home()/'Library/Application Support/The Ascension Advanced Chess/settings.json')
 
-    @unittest.skipIf(os.name=='nt','POSIX permission bits')
+    @unittest.skipUnless(sys.platform.startswith('linux'),'Linux XDG configuration')
     def test_linux_uses_xdg_settings_and_only_executable_candidates(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory)
