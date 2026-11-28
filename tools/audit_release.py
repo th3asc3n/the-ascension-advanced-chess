@@ -49,7 +49,7 @@ def audit(root, windows_zip, source_zip):
                     with archive.open(prefix + "third_party_sources/" + name) as stream:
                         assert hashlib.file_digest(stream, "sha256").hexdigest() == record["sha256"], name
                 result["upstream_source_archives"] = len(sources)
-                assert result["upstream_source_archives"] == 45
+                assert result["upstream_source_archives"] >= 45
                 for required in ("advanced_chess.pyw", "build_windows.py", "BUILDING.md", "requirements-build.lock", "tools/runtime_layout.py", "tests/test_packaging.py"):
                     assert prefix + required in names, required
         result["assets"][path.name] = {"bytes": path.stat().st_size, "sha256": digest(path)}

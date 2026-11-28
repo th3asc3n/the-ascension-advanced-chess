@@ -1,1 +1,9 @@
 Online sign-in, private per-player assistance and service integration remain a separate project.
+
+Android / Google Play (later; not part of the current desktop release)
+- Complete the browser edition and touch/phone testing with the Online Chess project.
+- Evaluate a browser-based Android edition using Trusted Web Activity before a separate native UI port.
+- Prepare signed Android App Bundle for Google Play and optional APK for GitHub.
+- Preserve private hints/opening strategy, saved preferences and GPL notices/source.
+- Design mobile engine delivery around Android and Google Play requirements.
+- Audit store requirements, account/signing setup, offline behavior and device compatibility before publishing.

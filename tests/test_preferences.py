@@ -54,6 +54,7 @@ class PreferencesTests(unittest.TestCase):
         self.assertEqual(preferences.load_elo(self.path), 2400)
         self.assertEqual(list(self.path.parent.glob(".settings-*.tmp")), [])
 
+    @unittest.skipUnless(sys.platform == "win32", "Windows portable layout")
     def test_frozen_portable_settings_live_beside_executable(self):
         with patch.object(sys, "frozen", True, create=True), \
              patch.object(sys, "executable", str(self.path.parent / "The Ascension Advanced Chess.exe")):

@@ -1,5 +1,6 @@
 """Regressions for remembered engines, extracted folders and relative resources."""
 import json
+import os
 from pathlib import Path
 from types import SimpleNamespace
 import tempfile
@@ -19,6 +20,7 @@ class EnginePathTests(unittest.TestCase):
             actual = root / "engines" / "Other" / "windows" / "engine.EXE"
             actual.parent.mkdir(parents=True)
             actual.write_text("not executable; discovery only")
+            actual.chmod(0o755)
             (actual.parent / "setup.exe").write_text("installer")
             found = discover_engines([root / "engines"])
             self.assertEqual(found, [actual.resolve()])
@@ -30,6 +32,7 @@ class EnginePathTests(unittest.TestCase):
             actual = root / "Installed Engine with spaces" / "engine.exe"
             actual.parent.mkdir()
             actual.touch()
+            actual.chmod(0o755)
             app = root / "app"
             (app / "engines" / "Stockfish").mkdir(parents=True)
             self.assertEqual(picker_location(app, remembered=str(actual)), (str(actual.parent), actual.name))
@@ -75,7 +78,10 @@ class EnginePathTests(unittest.TestCase):
                     self.assertTrue(game.start_engine_path("engines/Resource Engine/engine.exe"))
                     self.assertEqual(launch.call_args.args[0], str(path))
                     self.assertEqual(launch.call_args.kwargs["cwd"], str(path.parent))
-                    self.assertIn("creationflags", launch.call_args.kwargs)
+                    if os.name == "nt":
+                        self.assertIn("creationflags", launch.call_args.kwargs)
+                    else:
+                        self.assertNotIn("creationflags", launch.call_args.kwargs)
                 game.stop_stockfish()
             finally:
                 game.stockfish_engine, game.stockfish_path, game.engine_requested = saved

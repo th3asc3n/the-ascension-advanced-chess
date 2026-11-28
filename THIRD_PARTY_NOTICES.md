@@ -45,3 +45,10 @@ under this application's GPL. Obtain them from Microsoft under Microsoft's terms
 The opening source is https://github.com/lichess-org/chess-openings at the commit
 in data/COMMIT.txt. Puzzles are generated application training positions with
 proved solution lines. No commercial puzzle database or engine executable is bundled.
+# Native macOS and Linux font assets
+
+Native ports use unmodified DejaVu Sans and DejaVu Sans Mono 2.37 for chess
+symbols and interface text. Original Bitstream Vera/Arev copyrights and license
+conditions are preserved in LICENSES/DejaVu-2.37/LICENSE. Complete original font
+sources and TTF archives are listed in third_party_sources/SOURCES.json.
+Windows keeps its existing system-font selection.

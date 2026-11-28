@@ -3,6 +3,7 @@ from __future__ import annotations
 import io
 import math
 import pygame
+from platform_support import font as platform_font
 import chess
 import chess.pgn
 
@@ -16,7 +17,7 @@ BG = (21, 23, 27)
 
 
 def font(size=13, bold=False):
-    return pygame.font.SysFont("Consolas", size, bold=bold)
+    return platform_font(pygame, "Consolas", size, bold=bold)
 
 
 def text(surf, value, rect, size=13, color=TEXT, center=False):

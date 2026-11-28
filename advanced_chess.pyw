@@ -33,7 +33,8 @@ from game_clock import GameClock
 from chess_variants import VARIANTS, TRAINING, create as create_variant, engine_supports
 from chess_rules import Adjudicator, GameResult
 from chess_preferences import load_elo, save_elo, load_engine_path, save_engine_path, load_last_engine_path
-from engine_paths import resolve_engine_path, engine_reference, discover_engines, picker_location
+from engine_paths import resolve_engine_path, engine_reference, discover_engines, picker_location, engine_is_executable
+from platform_support import application_folder, font as platform_font
 from strength_levels import MIN_ELO, MAX_ELO, elo_to_slider, slider_to_elo, strength_band, native_bounds, training_error_probability
 from window_startup import maximize_display
 
@@ -332,22 +333,22 @@ def get_app_dir() -> str:
 
 
 def get_fonts(square_size: int):
-    piece_font = pygame.font.SysFont("Segoe UI Symbol", int(square_size * 0.76))
-    ui_font = pygame.font.SysFont("Consolas", 18, bold=True)
-    small_font = pygame.font.SysFont("Consolas", 15)
-    tiny_font = pygame.font.SysFont("Consolas", 13)
+    piece_font = platform_font(pygame, "Segoe UI Symbol", int(square_size * 0.76))
+    ui_font = platform_font(pygame, "Consolas", 18, bold=True)
+    small_font = platform_font(pygame, "Consolas", 15)
+    tiny_font = platform_font(pygame, "Consolas", 13)
     return piece_font, ui_font, small_font, tiny_font
 
 
 def fitted_font(text: str, max_w: int, max_h: int, start_size: int, bold: bool = False, name: str = "Consolas"):
     size = start_size
     while size >= 8:
-        f = pygame.font.SysFont(name, size, bold=bold)
+        f = platform_font(pygame, name, size, bold=bold)
         tw, th = f.size(str(text))
         if tw <= max_w and th <= max_h:
             return f
         size -= 1
-    return pygame.font.SysFont(name, 8, bold=bold)
+    return platform_font(pygame, name, 8, bold=bold)
 
 
 def draw_text(surface, text, pos, font, color=(230, 230, 220)):
@@ -606,11 +607,7 @@ def mouse_to_square(pos, board_rect, square_size):
 # ============================================================
 
 def engine_app_folder():
-    if getattr(sys, "frozen", False):
-        return Path(sys.executable).resolve().parent
-    if getattr(sys, "_MEIPASS", None):
-        return Path(sys._MEIPASS).resolve().parent
-    return Path(__file__).resolve().parent
+    return application_folder()
 
 
 def engine_base_folder() -> str:
@@ -630,10 +627,10 @@ def choose_engine_executable_dialog():
         root.withdraw()
         root.attributes("-topmost", True)
         path = filedialog.askopenfilename(
-            title="Select UCI chess engine .exe",
+            title="Select UCI chess engine .exe" if os.name == "nt" else "Select UCI chess engine executable",
             initialdir=start_dir,
             initialfile=initial_file,
-            filetypes=[("Chess engine executable", "*.exe"), ("All files", "*.*")],
+            filetypes=([("Chess engine executable", "*.exe"), ("All files", "*.*")] if os.name == "nt" else [("Executable files", "*"), ("All files", "*")]),
         )
     except Exception as e:
         set_message(f"Engine picker failed: {e}")
@@ -649,6 +646,9 @@ def choose_engine_executable_dialog():
         return None
     if os.name == "nt" and not path.lower().endswith(".exe"):
         set_message("Choose a Windows .exe UCI engine.")
+        return None
+    if os.name != "nt" and not engine_is_executable(path):
+        set_message("Select an executable UCI engine for this operating system.")
         return None
     return path
 
@@ -1902,7 +1902,7 @@ def draw_advantage_bar(surface):
             color = (210, 58, 58)
         pygame.draw.rect(surface, color, fill, border_radius=6)
 
-    small = pygame.font.SysFont("Consolas", 11, bold=True)
+    small = platform_font(pygame, "Consolas", 11, bold=True)
     if one_player:
         top_label = "YOU+"
         bot_label = "CPU+"

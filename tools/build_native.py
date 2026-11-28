@@ -1,0 +1,91 @@
+"""Build and test native macOS/Linux packages on their respective OS runners."""
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess
+import sys
+import tarfile
+
+ROOT=Path(__file__).resolve().parents[1]
+WORK=ROOT/'.build/native';OUT=ROOT/'dist/native'
+NAME='The Ascension Advanced Chess'
+
+def run(*args,env=None):
+    subprocess.run([str(a) for a in args],cwd=ROOT,check=True,env=env,timeout=600)
+
+def digest(p):
+    with p.open('rb') as stream:return hashlib.file_digest(stream,'sha256').hexdigest()
+
+def build():
+    assert sys.platform in ('darwin','linux'),'Build on the target OS'
+    WORK.mkdir(parents=True,exist_ok=True);OUT.mkdir(parents=True,exist_ok=True)
+    source=WORK/'source';source.mkdir(exist_ok=True)
+    shutil.copy2(ROOT/'advanced_chess.pyw',source/'native_game.py')
+    for name in ('native_entry.py','native_smoke.py'):
+        shutil.copy2(ROOT/'tools'/name,source/name)
+    ui=(ROOT/'verification/verify_upgrade.py').read_text(encoding='utf-8').replace('import frozen_app as frozen','import native_test_context as frozen').replace('from frozen_app import','from native_test_context import')
+    (source/'native_ui_checks.py').write_text(ui,encoding='utf-8')
+    args=[sys.executable,'-m','PyInstaller','--noconfirm','--clean','--onedir','--noupx','--name',NAME,
+          '--distpath',WORK/'dist','--workpath',WORK/'work','--specpath',WORK,
+          '--paths',ROOT,'--paths',source,'--hidden-import','native_ui_checks',
+          '--collect-data','pygame','--add-data',str(ROOT/'data')+os.pathsep+'data',source/'native_entry.py']
+    if sys.platform=='darwin':
+        args[3:3]=['--windowed','--osx-bundle-identifier','biz.theascension.advancedchess']
+    run(*args)
+    # A genuine compiled external UCI fixture checks executable permissions/cwd.
+    run(sys.executable,'-m','PyInstaller','--noconfirm','--clean','--onefile','--name','Resource UCI Fixture',
+        '--distpath',WORK/'fixture-dist','--workpath',WORK/'fixture-work','--specpath',WORK,ROOT/'tests/fixtures/resource_uci_engine.py')
+    fixture=WORK/'Resource Engine with spaces Ω';fixture.mkdir(exist_ok=True)
+    engine=fixture/'Resource UCI Fixture';shutil.copy2(WORK/'fixture-dist/Resource UCI Fixture',engine)
+    engine.chmod(0o755);(fixture/'engine.cfg').write_text('resource-folder-ok',encoding='utf-8')
+    bundle=WORK/'dist'/(NAME+'.app' if sys.platform=='darwin' else NAME)
+    executable=bundle/('Contents/MacOS/'+NAME if sys.platform=='darwin' else NAME)
+    reportdir=WORK/'checks'
+    env=dict(os.environ,SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy',PYGAME_HIDE_SUPPORT_PROMPT='1')
+    run(executable,'--native-report',reportdir,'--engine-fixture',engine,env=env)
+    run(executable,'--native-report',reportdir,'--restart-check',env=env)
+    report=json.loads((reportdir/'report.json').read_text(encoding='utf-8'))
+    assert report['status']=='passed'
+    assert json.loads((reportdir/'restart.json').read_text(encoding='utf-8'))['status']=='passed'
+    arch=platform.machine().lower().replace('x86_64','x64').replace('aarch64','arm64')
+    label=('macos-'+arch+'-unsigned-preview') if sys.platform=='darwin' else 'linux-'+arch
+    prefix='the-ascension-advanced-chess-v1.1.2-'+label
+    package=WORK/prefix;package.mkdir(exist_ok=True)
+    shutil.copytree(bundle,package/bundle.name,symlinks=True,dirs_exist_ok=True)
+    for name in ('LICENSE','COPYRIGHT.txt','THIRD_PARTY_NOTICES.md','ENGINE_GUIDE.md','DISTRIBUTING.md','BUILDING.md'):
+        shutil.copy2(ROOT/name,package/name)
+    shutil.copytree(ROOT/'LICENSES',package/'LICENSES',dirs_exist_ok=True)
+    (package/'engines').mkdir(exist_ok=True)
+    shutil.copy2(ROOT/'engines/README.txt',package/'engines/README.txt')
+    instructions=f'''{NAME} v1.1.2 — {label}\n© 2026 The Ascension\n\n'''
+    if sys.platform=='darwin':
+        instructions+='Unsigned preview: no Apple Developer ID signature or notarization.\nTested on a GitHub macOS runner; physical Mac/Gatekeeper approval is not certified.\nKeep this folder together. Open the .app to play.\nSettings: ~/Library/Application Support/The Ascension Advanced Chess/settings.json\n'
+    else:
+        instructions+='Linux x64 portable build. Run ./"The Ascension Advanced Chess"/"The Ascension Advanced Chess"\nBuilt/tested on Ubuntu 22.04. Other distributions/desktop combinations need verification.\nSettings: $XDG_CONFIG_HOME/the-ascension-advanced-chess/settings.json (default ~/.config).\n'
+    instructions+='\nUse a trusted native UCI engine for this OS/CPU; Windows .exe files do not run here.\nNo external chess engine or personal settings are included.\nComplete corresponding source: the-ascension-advanced-chess-v1.1.2-native-source.zip\nhttps://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.2\nGPL-3.0-or-later; see LICENSE, LICENSES and accompanying corresponding source.\n'
+    (package/'README.txt').write_text(instructions,encoding='utf-8')
+    if sys.platform=='darwin':
+        artifact=OUT/(prefix+'.zip')
+        run('ditto','-c','-k','--sequesterRsrc','--keepParent',package,artifact)
+    else:
+        artifact=OUT/(prefix+'.tar.gz')
+        with tarfile.open(artifact,'w:gz') as archive:archive.add(package,arcname=package.name)
+    import pygame,ssl,sqlite3
+    libraries=[{'path':p.relative_to(bundle).as_posix(),'sha256':digest(p)} for p in bundle.rglob('*') if p.is_file() and ('.so' in p.name or p.suffix=='.dylib')]
+    inventory={'status':'passed','platform':sys.platform,'architecture':arch,'application':NAME+' v1.1.2',
+               'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
+               'artifact':artifact.name,'sha256':digest(artifact),'bytes':artifact.stat().st_size,
+               'python':sys.version,'openssl':ssl.OPENSSL_VERSION,'sqlite':sqlite3.sqlite_version,
+               'pygame':pygame.version.ver,'sdl':pygame.get_sdl_version(),'sdl_image':pygame.image.get_sdl_image_version(),
+               'sdl_ttf':pygame.font.get_sdl_ttf_version(),'sdl_mixer':pygame.mixer.get_sdl_mixer_version(),
+               'packages':{n:importlib.metadata.version(n) for n in ('pygame-ce','chess','pyinstaller')},
+               'runtime_libraries':libraries,'native_checks':report['checks'],'personal_settings_or_engines_bundled':False}
+    (OUT/(prefix+'.json')).write_text(json.dumps(inventory,indent=2),encoding='utf-8')
+    shutil.copytree(reportdir,OUT/(prefix+'-checks'),dirs_exist_ok=True,ignore=shutil.ignore_patterns('settings.json'))
+    print(json.dumps({k:v for k,v in inventory.items() if k not in ('runtime_libraries','native_checks')},indent=2),flush=True)
+
+if __name__=='__main__':build()

@@ -1,0 +1,68 @@
+"""Exercise the compiled native application and its real engine transport."""
+import json
+import os
+from pathlib import Path
+import sys
+import time
+import types
+from unittest.mock import patch
+
+
+def verify(game,out,restart=False):
+    import chess
+    import pygame
+    import chess_preferences
+    report={"application":game.APP_TITLE,"platform":sys.platform,"status":"running","checks":[]}
+    def passed(name,**details):
+        report['checks'].append({'name':name,'status':'passed',**details})
+        print('PASS:',name,flush=True)
+    try:
+        assert chess_preferences.settings_path()==out/'settings.json'
+        assert game.game_clock.mode=='Off'
+        if restart:
+            assert game.elo_slider.elo()==2400
+            passed('Native executable restored saved ELO 2400 in a new process')
+            report['status']='passed'
+            (out/'restart.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+            return
+        assert game.elo_slider.elo()==900
+        passed('Fresh native profile defaults to ELO 900 with clocks Off')
+        font=game.get_fonts(80)[0]
+        assert all(m is not None for m in font.metrics('♔♕♖♗♘♙♚♛♜♝♞♟'))
+        passed('Bundled font renders all twelve chess pieces')
+        engine=Path(sys.argv[sys.argv.index('--engine-fixture')+1]).resolve()
+        assert os.access(engine,os.X_OK)
+        with patch.object(game,'choose_engine_executable_dialog',return_value=str(engine)):
+            assert game.cycle_engine_mode()
+        assert game.stockfish_engine.id['name']=='Resource UCI Test Engine'
+        assert str(engine) in game.find_uci_engine_candidates()
+        end=time.monotonic()+12
+        while game.current_hint() is None:
+            game.poll_analysis();assert time.monotonic()<end;time.sleep(.01)
+        assert game.current_hint().move in game.board.legal_moves
+        passed('Native executable discovers engine, uses resource cwd, completes UCI handshake and legal hint')
+        game.cycle_engine_mode()
+        assert not game.engine_requested
+        assert game.load_last_engine_path()==str(engine)
+        passed('Built-In remains selectable and remembers the external engine')
+        context=types.ModuleType('native_test_context')
+        context.chess=chess;context.pygame=pygame;context.OUTPUT=out;context.REPORT=report;context.passed=passed
+        sys.modules['native_test_context']=context
+        import native_ui_checks
+        native_ui_checks.verify(game)
+        game.elo_slider.value=game.elo_to_slider(2400)
+        game.persist_difficulty()
+        assert json.loads((out/'settings.json').read_text(encoding='utf-8'))['elo']==2400
+        passed('Native UI persists ELO 2400 for the next launch')
+        report['status']='passed'
+        report['video_driver']=pygame.display.get_driver()
+        (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+    except Exception:
+        import traceback
+        report['status']='failed';report['error']=traceback.format_exc()
+        (out/'report.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+        raise
+    finally:
+        game.stop_stockfish()
+        game.analysis_pool.shutdown(wait=True,cancel_futures=True)
+        pygame.quit()

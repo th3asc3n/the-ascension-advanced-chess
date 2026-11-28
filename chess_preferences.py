@@ -5,18 +5,13 @@ from pathlib import Path
 import sys
 import tempfile
 from strength_levels import MIN_ELO, MAX_ELO
+from platform_support import preference_file
 
 DEFAULT_ELO = 900
 
 
 def settings_path():
-    if getattr(sys, "frozen", False):
-        folder = Path(sys.executable).resolve().parent
-    elif getattr(sys, "_MEIPASS", None):
-        folder = Path(sys._MEIPASS).resolve().parent
-    else:
-        folder = Path(__file__).resolve().parent
-    return folder / "settings.json"
+    return preference_file()
 
 
 def _read(path):

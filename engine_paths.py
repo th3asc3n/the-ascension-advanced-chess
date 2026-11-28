@@ -3,6 +3,17 @@ import os
 from pathlib import Path
 
 
+def engine_is_executable(path, platform_name=None):
+    path = Path(path)
+    if not path.is_file() or path.is_symlink():
+        return False
+    if (platform_name or os.name) == "nt":
+        return path.suffix.casefold() == ".exe"
+    if path.suffix.casefold() in (".zip", ".gz", ".xz", ".bz2", ".dmg", ".dll", ".so", ".dylib", ".txt", ".json", ".ini", ".nnue"):
+        return False
+    return os.access(path, os.X_OK)
+
+
 def resolve_engine_path(value, app_root):
     if not value:
         return None
@@ -20,7 +31,7 @@ def engine_reference(path, app_root):
 
 
 def discover_engines(roots, exclude=(), max_depth=5, limit=200):
-    """Return candidate EXEs in selected roots, without following linked folders."""
+    """Return native executable candidates without running or following them."""
     excluded = {Path(p).resolve() for p in exclude}
     found = set()
     for folder in roots:
@@ -35,7 +46,7 @@ def discover_engines(roots, exclude=(), max_depth=5, limit=200):
                              not (hasattr(Path, "is_junction") and (current / d).is_junction()))
             for filename in sorted(files):
                 path = current / filename
-                if path.suffix.casefold() != ".exe" or path.is_symlink():
+                if not engine_is_executable(path):
                     continue
                 if filename.casefold().startswith(("unins", "setup", "install", "crashpad")):
                     continue
@@ -54,7 +65,7 @@ def discover_engines(roots, exclude=(), max_depth=5, limit=200):
 def picker_location(app_root, active=None, remembered=None, candidates=()):
     for value in (active, remembered):
         path = resolve_engine_path(value, app_root)
-        if path and path.is_file() and path.suffix.casefold() == ".exe":
+        if path and engine_is_executable(path):
             return str(path.parent), path.name
         if path and path.is_dir():
             candidates = discover_engines([path])
