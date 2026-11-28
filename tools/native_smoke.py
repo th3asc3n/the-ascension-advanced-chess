@@ -11,12 +11,17 @@ from unittest.mock import patch
 def verify_window(game,out):
     """Create only owned windows on the remote runner's real/virtual display."""
     import pygame
-    import tkinter
     try:
         assert pygame.display.get_driver()!='dummy'
-        root=tkinter.Tk();root.withdraw();root.update_idletasks()
-        version=root.tk.call('info','patchlevel')
-        root.destroy()
+        if sys.platform=='darwin':
+            from platform_support import macos_engine_picker
+            data=macos_engine_picker(out,probe=True)
+            assert data['probe']=='passed'
+            version=data['tk_version']
+        else:
+            import tkinter
+            root=tkinter.Tk();root.withdraw();root.update_idletasks()
+            version=root.tk.call('info','patchlevel');root.destroy()
         game.layout_buttons(game.get_layout()[1])
         for _ in range(20):
             pygame.event.pump();game.draw_game();time.sleep(.025)

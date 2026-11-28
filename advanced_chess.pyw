@@ -34,7 +34,7 @@ from chess_variants import VARIANTS, TRAINING, create as create_variant, engine_
 from chess_rules import Adjudicator, GameResult
 from chess_preferences import load_elo, save_elo, load_engine_path, save_engine_path, load_last_engine_path
 from engine_paths import resolve_engine_path, engine_reference, discover_engines, picker_location, engine_is_executable
-from platform_support import application_folder, font as platform_font
+from platform_support import application_folder, font as platform_font, macos_engine_picker
 from strength_levels import MIN_ELO, MAX_ELO, elo_to_slider, slider_to_elo, strength_band, native_bounds, training_error_probability
 from window_startup import maximize_display
 
@@ -621,17 +621,20 @@ def choose_engine_executable_dialog():
                                             find_uci_engine_candidates())
     root = None
     try:
-        import tkinter as tk
-        from tkinter import filedialog
-        root = tk.Tk()
-        root.withdraw()
-        root.attributes("-topmost", True)
-        path = filedialog.askopenfilename(
-            title="Select UCI chess engine .exe" if os.name == "nt" else "Select UCI chess engine executable",
-            initialdir=start_dir,
-            initialfile=initial_file,
-            filetypes=([("Chess engine executable", "*.exe"), ("All files", "*.*")] if os.name == "nt" else [("Executable files", "*"), ("All files", "*")]),
-        )
+        if sys.platform == "darwin":
+            path = macos_engine_picker(start_dir, initial_file).get("path", "")
+        else:
+            import tkinter as tk
+            from tkinter import filedialog
+            root = tk.Tk()
+            root.withdraw()
+            root.attributes("-topmost", True)
+            path = filedialog.askopenfilename(
+                title="Select UCI chess engine .exe" if os.name == "nt" else "Select UCI chess engine executable",
+                initialdir=start_dir,
+                initialfile=initial_file,
+                filetypes=([("Chess engine executable", "*.exe"), ("All files", "*.*")] if os.name == "nt" else [("Executable files", "*"), ("All files", "*")]),
+            )
     except Exception as e:
         set_message(f"Engine picker failed: {e}")
         return None

@@ -3,6 +3,10 @@ import os
 from pathlib import Path
 import sys
 
+if '--engine-picker-worker' in sys.argv:
+    from engine_picker_worker import main
+    raise SystemExit(main(sys.argv[sys.argv.index('--engine-picker-worker')+1:]))
+
 if "--native-report" in sys.argv:
     folder=Path(sys.argv[sys.argv.index("--native-report")+1]).resolve()
     folder.mkdir(parents=True,exist_ok=True)

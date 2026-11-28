@@ -4,6 +4,29 @@ from pathlib import Path
 import sys
 
 
+def macos_engine_picker(directory,initial_file='',probe=False):
+    """Use a separate Cocoa/Tk application instead of SDL's NSApplication."""
+    import json
+    import subprocess
+    import tempfile
+    import engine_picker_worker
+    with tempfile.TemporaryDirectory(prefix='ascension-engine-picker-') as folder:
+        result=Path(folder)/'selection.json'
+        if getattr(sys,'frozen',False):
+            command=[sys.executable,'--engine-picker-worker']
+        else:
+            command=[sys.executable,str(Path(engine_picker_worker.__file__).resolve())]
+        command+=['--result',str(result),'--directory',str(directory),'--initial-file',initial_file]
+        if probe:command.append('--probe')
+        env=dict(os.environ,PYINSTALLER_RESET_ENVIRONMENT='1')
+        child=subprocess.run(command,env=env,stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,
+                             stderr=subprocess.DEVNULL,timeout=30 if probe else None)
+        if not result.is_file():raise RuntimeError('Native engine picker could not start')
+        data=json.loads(result.read_text(encoding='utf-8'))
+        if child.returncode or data.get('error'):raise RuntimeError(data.get('error','Native engine picker failed'))
+        return data
+
+
 def application_folder():
     if getattr(sys, "frozen", False):
         executable = Path(sys.executable).resolve()
