@@ -1,0 +1,110 @@
+{
+  "SDL-dependency-flac-833a260a7bc2.tar.gz": {
+    "component": "flac",
+    "commit": "833a260a7bc29f80899d33e8c1beb2fc56b4905b",
+    "parent": "libsdl-org/SDL_mixer",
+    "parent_tag": "release-2.8.2"
+  },
+  "SDL-dependency-libgme-8ebb4f65096f.tar.gz": {
+    "component": "libgme",
+    "commit": "8ebb4f65096fdf980b39be2283699d523ddc09af",
+    "parent": "libsdl-org/SDL_mixer",
+    "parent_tag": "release-2.8.2"
+  },
+  "SDL-dependency-libxmp-1e4b00d677c2.tar.gz": {
+    "component": "libxmp",
+    "commit": "1e4b00d677c217ba303ffaa4f5d4a0e6a0cbf22c",
+    "parent": "libsdl-org/SDL_mixer",
+    "parent_tag": "release-2.8.2"
+  },
+  "SDL-dependency-mpg123-e38e9027a3c1.tar.gz": {
+    "component": "mpg123",
+    "commit": "e38e9027a3c1c254c2857c733017859c6da0ba77",
+    "parent": "libsdl-org/SDL_mixer",
+    "parent_tag": "release-2.8.2"
+  },
+  "SDL-dependency-ogg-936fdd822a4e.tar.gz": {
+    "component": "ogg",
+    "commit": "936fdd822a4e4fc963197b3eda931b89b52859a0",
+    "parent": "libsdl-org/SDL_mixer",
+    "parent_tag": "release-2.8.2"
+  },
+  "SDL-dependency-opus-ac9f053e1db9.tar.gz": {
+    "component": "opus",
+    "commit": "ac9f053e1db9cc1c7608b74e029c25ded0254e3e",
+    "parent": "libsdl-org/SDL_mixer",
+    "parent_tag": "release-2.8.2"
+  },
+  "SDL-dependency-opusfile-9e5322c62de3.tar.gz": {
+    "component": "opusfile",
+    "commit": "9e5322c62de32d2b2ad88324b3ad311174cec41d",
+    "parent": "libsdl-org/SDL_mixer",
+    "parent_tag": "release-2.8.2"
+  },
+  "SDL-dependency-tremor-7afc84841ffa.tar.gz": {
+    "component": "tremor",
+    "commit": "7afc84841ffa2e9610b65950fd233e6c428699c7",
+    "parent": "libsdl-org/SDL_mixer",
+    "parent_tag": "release-2.8.2"
+  },
+  "SDL-dependency-vorbis-a1938f4f0490.tar.gz": {
+    "component": "vorbis",
+    "commit": "a1938f4f0490402eb2a0fc50ef984b2f1fb6e786",
+    "parent": "libsdl-org/SDL_mixer",
+    "parent_tag": "release-2.8.2"
+  },
+  "SDL-dependency-wavpack-112a56419d45.tar.gz": {
+    "component": "wavpack",
+    "commit": "112a56419d45dd4bf0f80f6ca89989c574262580",
+    "parent": "libsdl-org/SDL_mixer",
+    "parent_tag": "release-2.8.2"
+  },
+  "SDL-dependency-dav1d-527d4cb4442b.tar.gz": {
+    "component": "dav1d",
+    "commit": "527d4cb4442b6fafdbd92b60b0dc09647c4f4dfe",
+    "parent": "pygame-community/SDL_image",
+    "parent_tag": "2.8.12-pgce"
+  },
+  "SDL-dependency-jpeg-9db4612eee19.tar.gz": {
+    "component": "jpeg",
+    "commit": "9db4612eee1913e689f58ce62cd3b8708b290fd3",
+    "parent": "pygame-community/SDL_image",
+    "parent_tag": "2.8.12-pgce"
+  },
+  "SDL-dependency-libavif-5bcd7d031e05.tar.gz": {
+    "component": "libavif",
+    "commit": "5bcd7d031e058b171364916a4dbef5fc5d6a28e2",
+    "parent": "pygame-community/SDL_image",
+    "parent_tag": "2.8.12-pgce"
+  },
+  "SDL-dependency-libjxl-2dac6356c045.tar.gz": {
+    "component": "libjxl",
+    "commit": "2dac6356c045c0773b109b3f9ef67df208fca05b",
+    "parent": "pygame-community/SDL_image",
+    "parent_tag": "2.8.12-pgce"
+  },
+  "SDL-dependency-libpng-4b9e071b2fc4.tar.gz": {
+    "component": "libpng",
+    "commit": "4b9e071b2fc4216369372a3ed260d335dd036f15",
+    "parent": "pygame-community/SDL_image",
+    "parent_tag": "2.8.12-pgce"
+  },
+  "SDL-dependency-libtiff-17461f1659d6.tar.gz": {
+    "component": "libtiff",
+    "commit": "17461f1659d6b7cf38318aca30b607f5a6948759",
+    "parent": "pygame-community/SDL_image",
+    "parent_tag": "2.8.12-pgce"
+  },
+  "SDL-dependency-libwebp-3bd82ea47820.tar.gz": {
+    "component": "libwebp",
+    "commit": "3bd82ea4782080c6500b786cf557f2debfe0ca1d",
+    "parent": "pygame-community/SDL_image",
+    "parent_tag": "2.8.12-pgce"
+  },
+  "SDL-dependency-zlib-0e68590d11e6.tar.gz": {
+    "component": "zlib",
+    "commit": "0e68590d11e618d60866aa86629fbda128bc068a",
+    "parent": "pygame-community/SDL_image",
+    "parent_tag": "2.8.12-pgce"
+  }
+}

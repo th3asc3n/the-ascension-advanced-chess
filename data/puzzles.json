@@ -1,0 +1,448 @@
+[
+  {
+    "name": "Fool's Mate Finish",
+    "type": "Mate in 1",
+    "rating": 450,
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",
+    "solution": [
+      "d8h4"
+    ]
+  },
+  {
+    "name": "Three Mating Nets",
+    "type": "Mate in 1",
+    "rating": 1172,
+    "fen": "8/6K1/2Q5/8/1bQ5/R3r3/1R6/4k3 w - - 0 1",
+    "solution": [
+      "c4c1"
+    ]
+  },
+  {
+    "name": "Mate Net 1",
+    "type": "Mate in 1",
+    "rating": 467,
+    "fen": "8/3Q3b/8/2R3p1/1k2B3/7Q/1KQ5/8 w - - 0 1",
+    "solution": [
+      "d7b7"
+    ]
+  },
+  {
+    "name": "Mate Net 2",
+    "type": "Mate in 1",
+    "rating": 530,
+    "fen": "1R6/2KR4/4k3/1q4q1/8/3q4/4n3/8 b - - 0 1",
+    "solution": [
+      "d3d7"
+    ]
+  },
+  {
+    "name": "Mate Net 3",
+    "type": "Mate in 1",
+    "rating": 586,
+    "fen": "8/B5Q1/8/8/K7/4rN2/2Q1N3/5k2 w - - 0 1",
+    "solution": [
+      "g7g1"
+    ]
+  },
+  {
+    "name": "Mate Net 4",
+    "type": "Mate in 1",
+    "rating": 560,
+    "fen": "3R4/2K5/k7/4N3/5b2/1R6/b7/3b2N1 w - - 0 1",
+    "solution": [
+      "d8a8"
+    ]
+  },
+  {
+    "name": "Mate Net 5",
+    "type": "Mate in 1",
+    "rating": 587,
+    "fen": "8/6Q1/2Q5/8/8/1N1K4/8/4k3 w - - 0 1",
+    "solution": [
+      "g7g1"
+    ]
+  },
+  {
+    "name": "Mate Net 6",
+    "type": "Mate in 1",
+    "rating": 627,
+    "fen": "2K5/8/r7/8/1N6/8/1r4RR/2k5 w - - 0 1",
+    "solution": [
+      "h2h1"
+    ]
+  },
+  {
+    "name": "Mate Net 7",
+    "type": "Mate in 1",
+    "rating": 664,
+    "fen": "3Q4/2Pq4/8/R7/6k1/4K3/1n4q1/8 b - - 0 1",
+    "solution": [
+      "g2f3"
+    ]
+  },
+  {
+    "name": "Mate Net 8",
+    "type": "Mate in 1",
+    "rating": 681,
+    "fen": "8/5q2/R2K4/1kP1n2Q/8/8/8/5q2 b - - 0 1",
+    "solution": [
+      "e5c4"
+    ]
+  },
+  {
+    "name": "Mate Net 9",
+    "type": "Mate in 1",
+    "rating": 725,
+    "fen": "6k1/p7/q7/8/8/2q2p1K/8/6r1 b - - 0 1",
+    "solution": [
+      "a6h6"
+    ]
+  },
+  {
+    "name": "Mate Net 10",
+    "type": "Mate in 1",
+    "rating": 763,
+    "fen": "7q/7q/8/q7/1q6/8/k5P1/2K1Q3 b - - 0 1",
+    "solution": [
+      "h8a1"
+    ]
+  },
+  {
+    "name": "Mate Net 11",
+    "type": "Mate in 1",
+    "rating": 833,
+    "fen": "8/1b3q2/8/3bK3/2r5/8/8/5k2 b - - 0 1",
+    "solution": [
+      "f7e6"
+    ]
+  },
+  {
+    "name": "Mate Net 12",
+    "type": "Mate in 1",
+    "rating": 908,
+    "fen": "1Q5R/1p6/5r2/4r3/5k2/4n1R1/1Q5K/Q7 w - - 0 1",
+    "solution": [
+      "b8e5"
+    ]
+  },
+  {
+    "name": "Mate Net 13",
+    "type": "Mate in 1",
+    "rating": 885,
+    "fen": "2q5/1pr3b1/8/8/8/3K4/8/2k4q b - - 0 1",
+    "solution": [
+      "h1f3"
+    ]
+  },
+  {
+    "name": "Mate Net 14",
+    "type": "Mate in 1",
+    "rating": 926,
+    "fen": "7R/2rk4/p7/6q1/1B1q4/6q1/4PN2/4K3 b - - 0 1",
+    "solution": [
+      "c7c1"
+    ]
+  },
+  {
+    "name": "Mate Net 15",
+    "type": "Mate in 1",
+    "rating": 970,
+    "fen": "1R2nr2/6p1/8/b5K1/k7/4Q3/8/8 w - - 0 1",
+    "solution": [
+      "e3b3"
+    ]
+  },
+  {
+    "name": "Mate Net 16",
+    "type": "Mate in 1",
+    "rating": 966,
+    "fen": "3r3n/2k1P3/7N/1Q6/6K1/Q2r4/1p6/Q7 w - - 0 1",
+    "solution": [
+      "a3c5"
+    ]
+  },
+  {
+    "name": "Mate Net 17",
+    "type": "Mate in 1",
+    "rating": 1007,
+    "fen": "8/8/Q3R3/2Bk1K2/8/8/5B2/4B3 w - - 0 1",
+    "solution": [
+      "e6d6"
+    ]
+  },
+  {
+    "name": "Mate Net 18",
+    "type": "Mate in 1",
+    "rating": 1045,
+    "fen": "8/3k4/5R2/1NR4K/8/8/8/3BR3 w - - 0 1",
+    "solution": [
+      "f6d6"
+    ]
+  },
+  {
+    "name": "Mate Net 19",
+    "type": "Mate in 1",
+    "rating": 1148,
+    "fen": "8/2K5/8/1R6/4R3/8/R7/3k4 w - - 0 1",
+    "solution": [
+      "b5b1"
+    ]
+  },
+  {
+    "name": "Mate Net 20",
+    "type": "Mate in 1",
+    "rating": 1136,
+    "fen": "8/8/8/5K2/3Q4/6k1/8/5B2 w - - 0 1",
+    "solution": [
+      "d4f4"
+    ]
+  },
+  {
+    "name": "Mate Net 21",
+    "type": "Mate in 1",
+    "rating": 1191,
+    "fen": "3q4/1q1kn3/8/8/2K5/8/8/4b1r1 b - - 0 1",
+    "solution": [
+      "b7d5"
+    ]
+  },
+  {
+    "name": "Mate Net 22",
+    "type": "Mate in 1",
+    "rating": 1189,
+    "fen": "1B6/2Q5/5n2/7k/5Q2/8/p7/4Q2K w - - 0 1",
+    "solution": [
+      "c7f7"
+    ]
+  },
+  {
+    "name": "Mate Net 23",
+    "type": "Mate in 1",
+    "rating": 1230,
+    "fen": "4R3/5B2/1K6/4Q3/1k6/3R4/8/1B6 w - - 0 1",
+    "solution": [
+      "e5b5"
+    ]
+  },
+  {
+    "name": "Mate Net 24",
+    "type": "Mate in 1",
+    "rating": 1306,
+    "fen": "6K1/8/5k2/Q2Q4/8/7p/rp4R1/Q2b1B2 w - - 0 1",
+    "solution": [
+      "d5f7"
+    ]
+  },
+  {
+    "name": "Mate Net 25",
+    "type": "Mate in 1",
+    "rating": 1326,
+    "fen": "8/8/R7/2K1k3/q7/2R5/8/1B3Q2 w - - 0 1",
+    "solution": [
+      "f1f6"
+    ]
+  },
+  {
+    "name": "Mate Net 26",
+    "type": "Mate in 1",
+    "rating": 1354,
+    "fen": "8/2R5/8/6N1/P4NQ1/6r1/K7/4k3 w - - 0 1",
+    "solution": [
+      "g4e2"
+    ]
+  },
+  {
+    "name": "Mate Net 27",
+    "type": "Mate in 1",
+    "rating": 1435,
+    "fen": "7q/8/6K1/1b6/6k1/8/8/8 b - - 0 1",
+    "solution": [
+      "b5e8"
+    ]
+  },
+  {
+    "name": "Mate Net 28",
+    "type": "Mate in 1",
+    "rating": 1404,
+    "fen": "1r2r3/3k1q2/K7/8/5r2/8/7n/8 b - - 0 1",
+    "solution": [
+      "f7a2"
+    ]
+  },
+  {
+    "name": "Mate Plan 1",
+    "type": "Mate in 2",
+    "rating": 808,
+    "fen": "8/2B3Q1/r4Q1r/8/k7/2Q5/3br3/6K1 w - - 0 1",
+    "solution": [
+      "g7d7",
+      "a6c6",
+      "d7c6"
+    ]
+  },
+  {
+    "name": "Mate Plan 5",
+    "type": "Mate in 2",
+    "rating": 934,
+    "fen": "8/6rr/8/2k5/3r4/4r3/5K2/8 b - - 0 1",
+    "solution": [
+      "h7h3",
+      "f2f1",
+      "d4f4"
+    ]
+  },
+  {
+    "name": "Mate Plan 7",
+    "type": "Mate in 2",
+    "rating": 1130,
+    "fen": "8/8/2Pq4/6r1/3R2N1/3r3k/7r/K5B1 b - - 0 1",
+    "solution": [
+      "d6d4",
+      "a1b1",
+      "d4b2"
+    ]
+  },
+  {
+    "name": "Mate Plan 9",
+    "type": "Mate in 2",
+    "rating": 1122,
+    "fen": "8/8/2BK4/8/R3B1Q1/2N5/3k4/8 w - - 0 1",
+    "solution": [
+      "g4g2",
+      "d2e3",
+      "c3d5"
+    ]
+  },
+  {
+    "name": "Mate Plan 10",
+    "type": "Mate in 2",
+    "rating": 1228,
+    "fen": "5K1R/1b6/1Q6/2Rq1k2/1b6/8/6Q1/N1b5 w - - 0 1",
+    "solution": [
+      "b6g6",
+      "f5e5",
+      "g2e4"
+    ]
+  },
+  {
+    "name": "Mate Plan 12",
+    "type": "Mate in 2",
+    "rating": 1315,
+    "fen": "3K4/p7/8/8/1R6/4Q3/4N3/5k2 w - - 0 1",
+    "solution": [
+      "b4g4",
+      "f1e1",
+      "g4g1"
+    ]
+  },
+  {
+    "name": "Mate Plan 13",
+    "type": "Mate in 2",
+    "rating": 1343,
+    "fen": "2k5/6P1/8/6Q1/8/8/3K4/6Q1 w - - 0 1",
+    "solution": [
+      "g5e7",
+      "c8b8",
+      "g7g8q"
+    ]
+  },
+  {
+    "name": "Mate Plan 15",
+    "type": "Mate in 2",
+    "rating": 1404,
+    "fen": "8/4R3/2B1pKR1/q7/8/3R4/7k/8 w - - 0 1",
+    "solution": [
+      "e7h7",
+      "a5h5",
+      "h7h5"
+    ]
+  },
+  {
+    "name": "Mate Plan 19",
+    "type": "Mate in 2",
+    "rating": 1635,
+    "fen": "6k1/Q1K5/8/8/1R6/8/8/8 w - - 0 1",
+    "solution": [
+      "c7d6",
+      "g8h8",
+      "b4b8"
+    ]
+  },
+  {
+    "name": "Mate Plan 20",
+    "type": "Mate in 2",
+    "rating": 1692,
+    "fen": "8/8/8/8/2KQ2B1/6k1/8/2Q5 w - - 0 1",
+    "solution": [
+      "d4f4",
+      "g3h4",
+      "c1h1"
+    ]
+  },
+  {
+    "name": "Mate Plan 21",
+    "type": "Mate in 2",
+    "rating": 1720,
+    "fen": "1n6/4q3/1Q6/1B5R/1q6/p7/6k1/3KR3 b - - 0 1",
+    "solution": [
+      "e7e1",
+      "d1c2",
+      "b4c3"
+    ]
+  },
+  {
+    "name": "Mate Plan 22",
+    "type": "Mate in 2",
+    "rating": 1698,
+    "fen": "4K3/2R5/8/8/k7/2R5/8/8 w - - 0 1",
+    "solution": [
+      "c7b7",
+      "a4a5",
+      "c3a3"
+    ]
+  },
+  {
+    "name": "Mate Plan 24",
+    "type": "Mate in 2",
+    "rating": 1868,
+    "fen": "2r1B3/1p5P/3PK3/8/2kP4/1n6/8/5qn1 b - - 0 1",
+    "solution": [
+      "c8e8",
+      "e6d7",
+      "f1f7"
+    ]
+  },
+  {
+    "name": "Mate Plan 25",
+    "type": "Mate in 2",
+    "rating": 1851,
+    "fen": "8/7K/1R6/4r3/1qq5/2B5/5q1P/6Bk b - - 0 1",
+    "solution": [
+      "c4f7",
+      "h7h8",
+      "e5e8"
+    ]
+  },
+  {
+    "name": "Mate Plan 26",
+    "type": "Mate in 2",
+    "rating": 1884,
+    "fen": "8/1pr5/8/1p6/8/4k3/7K/5r2 b - - 0 1",
+    "solution": [
+      "c7g7",
+      "h2h3",
+      "f1h1"
+    ]
+  },
+  {
+    "name": "Mate Plan 28",
+    "type": "Mate in 2",
+    "rating": 2049,
+    "fen": "2r5/7k/8/7q/8/1K6/8/8 b - - 0 1",
+    "solution": [
+      "h5b5",
+      "b3a3",
+      "c8a8"
+    ]
+  }
+]

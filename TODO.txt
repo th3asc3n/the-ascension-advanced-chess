@@ -1,0 +1,1 @@
+Online sign-in, private per-player assistance and service integration remain a separate project.

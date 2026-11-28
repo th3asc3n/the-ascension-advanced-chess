@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Ascension Advanced Chess · The Ascension</title><link rel="stylesheet" href="/chess/chess.css"><script src="/chess/chess.js" defer></script></head>
+<body><header><a href="/">THE ASCENSION</a><span>The Ascension Advanced Chess</span><a href="/#portal" target="_blank" rel="noopener">Member sign-in</a></header>
+<main><section id="lobby"><h1>Play across the globe.</h1><p>Private rooms. Your hints and opening plans stay on your side.</p>
+<p id="account">Sign in through your existing Ascension account, then return here.</p>
+<div class="lobby-controls"><label>Initials<input id="initials" maxlength="4" autocomplete="nickname" pattern="[A-Za-z0-9]{1,4}" placeholder="ABC"></label><label>Your color<select id="side"><option value="white">White</option><option value="black">Black</option></select></label><label>Clock<span class="clock-labels"><span>Manual</span><span>Off</span><span>Auto</span></span><input id="mode" type="range" min="0" max="2" step="1" value="1" aria-label="Clock mode" aria-valuetext="Off"></label><button id="create">Create room</button></div>
+<div class="join"><label>Room code<input id="room-code" maxlength="16" autocomplete="off"></label><button id="join">Join room</button></div>
+<p>Timed games use 10 minutes + 5 seconds per move. All rooms allow private assistance and use a separate assisted Elo pool.</p></section>
+<section id="match" hidden><div class="game-head"><span id="white-time">White 10:00</span><span id="status" aria-live="polite"></span><span id="black-time">Black 10:00</span></div>
+<div class="game-grid"><div id="board" role="group" aria-label="Chessboard"></div><aside><h2>Your side</h2><p id="invite"></p><button id="copy">Copy invite</button><p id="clock-help"></p><button id="pause">Request pause</button><button id="resume">Request resume</button><button id="hint">Hints: On</button><div class="meter" id="meter" hidden><div id="strength"></div></div><p id="advice" aria-live="polite"></p><p id="opening"></p><pre id="plans"></pre><h2>Moves</h2><pre id="history"></pre></aside></div></section>
+<section><h2>Assisted play leaderboard</h2><p>Initial ratings are provisional for ten games. CPU difficulty is separate.</p><ol id="leaderboard"></ol></section>
+<p id="notice" role="status"></p></main><footer>© 2026 The Ascension</footer>
+<dialog id="promotion"><h2>Promote to</h2><form method="dialog"><button value="q">Queen</button><button value="r">Rook</button><button value="b">Bishop</button><button value="n">Knight</button></form></dialog></body></html>

@@ -1,0 +1,12 @@
+The Ascension Advanced Chess v1.1.1
+© 2026 The Ascension
+
+The Ascension's original application code is licensed under GNU GPL version 3
+or, at your option, any later version. This program is distributed in the hope
+that it will be useful, but WITHOUT ANY WARRANTY; without even the implied
+warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See LICENSE.
+
+Third-party components retain their own copyright holders and license terms.
+The Ascension does not claim authorship of python-chess, pygame-ce, CPython,
+SDL, GNU FreeFont, the opening database or any external chess engine.
+See THIRD_PARTY_NOTICES.md, LICENSES/ and third_party_sources/.

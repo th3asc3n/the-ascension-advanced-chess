@@ -1,0 +1,5 @@
+The Ascension Advanced Chess v1.1.1
+© 2026 The Ascension
+
+Read README.md to play or migrate settings, ENGINE_GUIDE.md for optional engines,
+BUILDING.md for source builds, and COPYRIGHT.txt / LICENSE for your GPL rights.

@@ -1,0 +1,227 @@
+{
+  "altgraph-0.17.5.tar.gz": {
+    "url": "https://files.pythonhosted.org/packages/7e/f8/97fdf103f38fed6792a1601dbc16cc8aac56e7459a9fff08c812d8ae177a/altgraph-0.17.5.tar.gz",
+    "sha256": "c87b395dd12fabde9c99573a9749d67da8d29ef9de0125c7f536699b4a9bc9e7",
+    "bytes": 48428
+  },
+  "chess-1.10.0.tar.gz": {
+    "url": "https://files.pythonhosted.org/packages/03/7d/b9db31dbea86c8e7c1479edf5c6c2d0a719724c741e351e411eef2858880/chess-1.10.0.tar.gz",
+    "sha256": "bccde105f54aa436e899f92b4ba953731c65012a863fd9235683d0e2863ccd54",
+    "bytes": 161136
+  },
+  "cpython-source-deps-bzip2-1.0.8.tar.gz": {
+    "url": "https://codeload.github.com/python/cpython-source-deps/tar.gz/refs/tags/bzip2-1.0.8",
+    "sha256": "ab8d1b0cc087c20d4c32c0e4fcf7d0c733a95da12cedc6d63b3f0a9af07427e2",
+    "bytes": 818771
+  },
+  "cpython-source-deps-libffi-3.4.4.tar.gz": {
+    "url": "https://codeload.github.com/python/cpython-source-deps/tar.gz/refs/tags/libffi-3.4.4",
+    "sha256": "9d802681adfea27d84cae0487a785fb9caa925bdad44c401b364c59ab2b8edda",
+    "bytes": 1375889
+  },
+  "cpython-source-deps-mpdecimal-4.0.0.tar.gz": {
+    "url": "https://codeload.github.com/python/cpython-source-deps/tar.gz/refs/tags/mpdecimal-4.0.0",
+    "sha256": "338fac3fb8cdd60f406b6326431338756f58a8af94229ffd9bf1e7c2b1ad71ca",
+    "bytes": 319629
+  },
+  "cpython-source-deps-openssl-3.5.7.tar.gz": {
+    "url": "https://codeload.github.com/python/cpython-source-deps/tar.gz/refs/tags/openssl-3.5.7",
+    "sha256": "ca94e7c6c223d9caf77bb51aac5949186379608ea2a0cad3aa8bdf31856912e9",
+    "bytes": 53341406
+  },
+  "cpython-source-deps-sqlite-3.50.4.0.tar.gz": {
+    "url": "https://codeload.github.com/python/cpython-source-deps/tar.gz/refs/tags/sqlite-3.50.4.0",
+    "sha256": "fb5ab81f27612b0a7b4861ba655906c76dc85ee969e7a4905d2075aff931e8d0",
+    "bytes": 2845090
+  },
+  "cpython-source-deps-tcl-core-8.6.15.0.tar.gz": {
+    "url": "https://codeload.github.com/python/cpython-source-deps/tar.gz/refs/tags/tcl-core-8.6.15.0",
+    "sha256": "4c23f0dd3efcbe6f3a22c503a68d147617bb30c4f5290f1eb3eaacf0b460440b",
+    "bytes": 11889733
+  },
+  "cpython-source-deps-tk-8.6.15.0.tar.gz": {
+    "url": "https://codeload.github.com/python/cpython-source-deps/tar.gz/refs/tags/tk-8.6.15.0",
+    "sha256": "0ae56d39bca92865f338529557a1e56d110594184b6dc5a91339c5675751e264",
+    "bytes": 4629677
+  },
+  "cpython-source-deps-xz-5.2.5.tar.gz": {
+    "url": "https://codeload.github.com/python/cpython-source-deps/tar.gz/refs/tags/xz-5.2.5",
+    "sha256": "a15c168e39e87d750c3dc766edc7f19bdda57dacf01e509678467eace91ad282",
+    "bytes": 1744796
+  },
+  "cpython-source-deps-zlib-ng-2.2.4.tar.gz": {
+    "url": "https://codeload.github.com/python/cpython-source-deps/tar.gz/refs/tags/zlib-ng-2.2.4",
+    "sha256": "00bbd88709bc416cb96160ab61d3e1c8f76e106799af7328d0fe434dc7dd5004",
+    "bytes": 2415819
+  },
+  "cpython-source-deps-zstd-1.5.7.tar.gz": {
+    "url": "https://codeload.github.com/python/cpython-source-deps/tar.gz/refs/tags/zstd-1.5.7",
+    "sha256": "f24b52470d12f466e9fa4fcc94e6c530625ada51d7b36de7fdc6ed7e6f499c8e",
+    "bytes": 2440298
+  },
+  "freetype-2.11.1.tar.gz": {
+    "url": "https://codeload.github.com/freetype/freetype/tar.gz/refs/tags/VER-2-11-1",
+    "sha256": "754d60f086158ad374419d32c94d4b2ced6d3f22d4ed26896f62deee977da892",
+    "bytes": 2187064
+  },
+  "libjpeg-turbo-3.1.4.1.tar.gz": {
+    "url": "https://codeload.github.com/libjpeg-turbo/libjpeg-turbo/tar.gz/refs/tags/3.1.4.1",
+    "sha256": "a7da42b640377c2a9a9665e2c4b0ea60cd5599afb48c2521e6df0c9dc9d15a25",
+    "bytes": 2528617
+  },
+  "packaging-26.3.tar.gz": {
+    "url": "https://files.pythonhosted.org/packages/7d/fa/3944b40b07da9ce895c0e6303a5ab7d53da063554f534556b134a54d6093/packaging-26.3.tar.gz",
+    "sha256": "94edc256424af38762eb31306eed28beb9f0efc50a8837492c9d6fd6004aed79",
+    "bytes": 313412
+  },
+  "pefile-2024.8.26.tar.gz": {
+    "url": "https://files.pythonhosted.org/packages/03/4f/2750f7f6f025a1507cd3b7218691671eecfd0bbebebe8b39aa0fe1d360b8/pefile-2024.8.26.tar.gz",
+    "sha256": "3ff6c5d8b43e8c37bb6e6dd5085658d658a7a0bdcd20b6a07b1fcfc1c4e9d632",
+    "bytes": 76008
+  },
+  "portmidi-217.zip": {
+    "url": "https://downloads.sourceforge.net/project/portmedia/portmidi/217/portmidi-src-217.zip",
+    "sha256": "08e9a892bd80bdb1115213fb72dc29a7bf2ff108b378180586aa65f3cfd42e0f",
+    "bytes": 1030830
+  },
+  "pygame_ce-2.5.8.tar.gz": {
+    "url": "https://files.pythonhosted.org/packages/26/2d/0f942ec31d558a6a1f2fd0df9965ff0055f165ed5b8d36f6509b1f3768a2/pygame_ce-2.5.8.tar.gz",
+    "sha256": "3c8e69088ead310037972c391306ea58e74d7296b35d1890067749235fd554ba",
+    "bytes": 5300831
+  },
+  "pyinstaller-6.22.3.tar.gz": {
+    "url": "https://files.pythonhosted.org/packages/63/41/f90302845945abd4ed647933ff5ee7c6ac93983187be67f897b6cb613331/pyinstaller-6.22.3.tar.gz",
+    "sha256": "05eb2f5615503e72939a7224d68b4aff572c6b0438ee4a17d0a4b481f399362d",
+    "bytes": 4437180
+  },
+  "pyinstaller_hooks_contrib-2026.8.tar.gz": {
+    "url": "https://files.pythonhosted.org/packages/c9/3b/fab1a12a21bf9223af012e5dd002b7d4265683d21d9fabbd0ccb347316e4/pyinstaller_hooks_contrib-2026.8.tar.gz",
+    "sha256": "4d825786ad7a9b7dbcc52d612748a34562fe273461bcfd88f4d549c594bbf8f9",
+    "bytes": 176955
+  },
+  "Python-3.14.6.tar.xz": {
+    "url": "https://www.python.org/ftp/python/3.14.6/Python-3.14.6.tar.xz",
+    "sha256": "143b1dddefaec3bd2e21e3b839b34a2b7fb9842272883c576420d605e9f30c63",
+    "bytes": 23921184
+  },
+  "pywin32-ctypes-0.2.3.tar.gz": {
+    "url": "https://files.pythonhosted.org/packages/85/9f/01a1a99704853cb63f253eea009390c88e7131c67e66a0a02099a8c917cb/pywin32-ctypes-0.2.3.tar.gz",
+    "sha256": "d162dc04946d704503b2edc4d55f3dba5c1d539ead017afa00142c38b9885755",
+    "bytes": 29471
+  },
+  "SDL-dependency-dav1d-527d4cb4442b.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/dav1d/tar.gz/527d4cb4442b6fafdbd92b60b0dc09647c4f4dfe",
+    "sha256": "58d0ac345c6759fdf07a6d0ddfa6f491a8c8cd70cb7e4fb0a176a6506ee371bf",
+    "bytes": 1498144
+  },
+  "SDL-dependency-flac-833a260a7bc2.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/flac/tar.gz/833a260a7bc29f80899d33e8c1beb2fc56b4905b",
+    "sha256": "4dca01c92c23667aae9518ba629dc7ef53efbe343dfc5e65a341826f16f1a794",
+    "bytes": 880733
+  },
+  "SDL-dependency-jpeg-9db4612eee19.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/jpeg/tar.gz/9db4612eee1913e689f58ce62cd3b8708b290fd3",
+    "sha256": "5145ba77cfd4caa2287899ae32ca2661a5098eba10586969d841c0ea1519102f",
+    "bytes": 1088562
+  },
+  "SDL-dependency-libavif-5bcd7d031e05.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/libavif/tar.gz/5bcd7d031e058b171364916a4dbef5fc5d6a28e2",
+    "sha256": "4a479f4322cd6c36520d29147b5bf826ed198ec76e0fbf7faec82ac2592a581d",
+    "bytes": 10590745
+  },
+  "SDL-dependency-libgme-8ebb4f65096f.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/game-music-emu/tar.gz/8ebb4f65096fdf980b39be2283699d523ddc09af",
+    "sha256": "ffa33a99743ada4422fe7b77609b5c56483e0570ab8c12df1e9094bc54809a94",
+    "bytes": 343983
+  },
+  "SDL-dependency-libjxl-2dac6356c045.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/libjxl/tar.gz/2dac6356c045c0773b109b3f9ef67df208fca05b",
+    "sha256": "519d0b906814dc24d68aa91c771f8879bcdbfdcbe956defe2a741667fc1bb9f7",
+    "bytes": 1509103
+  },
+  "SDL-dependency-libpng-4b9e071b2fc4.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/libpng/tar.gz/4b9e071b2fc4216369372a3ed260d335dd036f15",
+    "sha256": "83705529542d2bf31e9c717ebea0ad7a892bc28477493af5d2bc13a16d6628e3",
+    "bytes": 1597294
+  },
+  "SDL-dependency-libtiff-17461f1659d6.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/libtiff/tar.gz/17461f1659d6b7cf38318aca30b607f5a6948759",
+    "sha256": "1f2ed83acca7b4096dea574f4d244a1c1355aa071a50a72bc5336a553863c919",
+    "bytes": 2347312
+  },
+  "SDL-dependency-libwebp-3bd82ea47820.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/libwebp/tar.gz/3bd82ea4782080c6500b786cf557f2debfe0ca1d",
+    "sha256": "6d8d6c2f2338f7117a32795f9ac9101e62be5eb177f4e700c17a41017ec33d60",
+    "bytes": 3579933
+  },
+  "SDL-dependency-libxmp-1e4b00d677c2.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/libxmp/tar.gz/1e4b00d677c217ba303ffaa4f5d4a0e6a0cbf22c",
+    "sha256": "c9600a2f8f6bbf1d17488eb689ca99d9e49b40fa3ca4115f1ac9c57ba9219b36",
+    "bytes": 20406757
+  },
+  "SDL-dependency-mpg123-e38e9027a3c1.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/mpg123/tar.gz/e38e9027a3c1c254c2857c733017859c6da0ba77",
+    "sha256": "51482700c0bebb4a4f203686790f8ce468f8a0f5572d66ccb584947714abdf49",
+    "bytes": 1308308
+  },
+  "SDL-dependency-ogg-936fdd822a4e.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/ogg/tar.gz/936fdd822a4e4fc963197b3eda931b89b52859a0",
+    "sha256": "30e1012c1a1909f61e1ef27dc72fe072da51641ea826ba32e1f4ebfd3fc24419",
+    "bytes": 252987
+  },
+  "SDL-dependency-opus-ac9f053e1db9.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/opus/tar.gz/ac9f053e1db9cc1c7608b74e029c25ded0254e3e",
+    "sha256": "5e3d4e850b5dc517f0215be8f96fc345cdb66ac4ded5871d36c20ffbeba62c0e",
+    "bytes": 856968
+  },
+  "SDL-dependency-opusfile-9e5322c62de3.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/opusfile/tar.gz/9e5322c62de32d2b2ad88324b3ad311174cec41d",
+    "sha256": "80cbf6b0c83abc0ac5382d30828703047b08bc9ff7efbc48e0fc397f9839710b",
+    "bytes": 146605
+  },
+  "SDL-dependency-tremor-7afc84841ffa.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/tremor/tar.gz/7afc84841ffa2e9610b65950fd233e6c428699c7",
+    "sha256": "a71f8a35f016751f68df6aacec4f2d8c584314e071b4921ae4f62f30768c82d1",
+    "bytes": 155293
+  },
+  "SDL-dependency-vorbis-a1938f4f0490.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/vorbis/tar.gz/a1938f4f0490402eb2a0fc50ef984b2f1fb6e786",
+    "sha256": "8a3ee09fb3a7a1090512f3af6f1ff84fcecc9ddd41e1bd7d64564e4f2dff0bdc",
+    "bytes": 1236108
+  },
+  "SDL-dependency-wavpack-112a56419d45.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/wavpack/tar.gz/112a56419d45dd4bf0f80f6ca89989c574262580",
+    "sha256": "69f477fc2d9407125b28bea705b5be79159400a020165a99bc4b742901d92e1a",
+    "bytes": 2004729
+  },
+  "SDL-dependency-zlib-0e68590d11e6.tar.gz": {
+    "url": "https://codeload.github.com/libsdl-org/zlib/tar.gz/0e68590d11e618d60866aa86629fbda128bc068a",
+    "sha256": "31247e726cace84b33bcf2c930d7d6e6d989a8f59b718deca557848b0f47dcda",
+    "bytes": 1572247
+  },
+  "SDL2-2.32.10.tar.gz": {
+    "url": "https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-2.32.10.tar.gz",
+    "sha256": "5f5993c530f084535c65a6879e9b26ad441169b3e25d789d83287040a9ca5165",
+    "bytes": 7630262
+  },
+  "SDL2_image-2.8.12-pgce.tar.gz": {
+    "url": "https://codeload.github.com/pygame-community/SDL_image/tar.gz/refs/tags/2.8.12-pgce",
+    "sha256": "7559ba2db4410fa564e388ce0c29c1a0779a4e00e32e332534c45f5bcf3c5427",
+    "bytes": 7855437
+  },
+  "SDL2_mixer-2.8.2.tar.gz": {
+    "url": "https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.8.2/SDL2_mixer-2.8.2.tar.gz",
+    "sha256": "938dff531d00ace2296557a6599abe6f34599e2f34f0a4a08a397e2ccac8b8f7",
+    "bytes": 6000649
+  },
+  "SDL2_ttf-2.24.0.tar.gz": {
+    "url": "https://github.com/libsdl-org/SDL_ttf/releases/download/release-2.24.0/SDL2_ttf-2.24.0.tar.gz",
+    "sha256": "0b2bf1e7b6568adbdbc9bb924643f79d9dedafe061fa1ed687d1d9ac4e453bfd",
+    "bytes": 13335900
+  },
+  "setuptools-84.0.0.tar.gz": {
+    "url": "https://files.pythonhosted.org/packages/6d/44/f5da03a8ef95d369145c5bb53050e7877c9f3d312e128605fd9504829143/setuptools-84.0.0.tar.gz",
+    "sha256": "f4695c21257f0d9b537ec2692c941d02ee143b7cc1276941349a546573b2ef73",
+    "bytes": 1168449
+  }
+}

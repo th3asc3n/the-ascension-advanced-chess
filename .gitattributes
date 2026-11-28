@@ -1,0 +1,10 @@
+*.py text eol=lf
+*.pyw text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.tsv text eol=lf
+*.gz binary
+*.xz binary
+*.zip binary
+*.whl binary
