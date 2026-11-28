@@ -2,7 +2,7 @@
 
 © 2026 The Ascension
 
-A Windows chess application with a built-in opponent, optional UCI engines,
+A desktop chess application with a built-in opponent, optional UCI engines,
 legal-move and engine hints, searchable opening lessons, puzzles, chess variants,
 copyable PGN history and optional 10+5 countdown clocks.
 
@@ -18,12 +18,32 @@ The source ZIP on the same release includes application source, tests, build
 scripts, the exact upstream source archives and their checksums. Both assets
 must remain available together when redistributing this release.
 
+## macOS and Linux previews
+
+- [macOS Apple Silicon (arm64), unsigned preview](https://github.com/th3asc3n/the-ascension-advanced-chess/releases/download/v1.1.2/the-ascension-advanced-chess-v1.1.2-macos-arm64-unsigned-preview.zip)
+- [macOS Intel (x64), unsigned preview](https://github.com/th3asc3n/the-ascension-advanced-chess/releases/download/v1.1.2/the-ascension-advanced-chess-v1.1.2-macos-x64-unsigned-preview.zip)
+- [Linux x64 (Ubuntu 22.04 baseline)](https://github.com/th3asc3n/the-ascension-advanced-chess/releases/download/v1.1.2/the-ascension-advanced-chess-v1.1.2-linux-x64.tar.gz)
+
+Keep each extracted package together. The Mac previews have no Apple Developer
+ID signature or notarization. Each native target passed automated source and
+compiled application checks on a remote Mac or Linux runner; physical-device
+installation and other Linux distributions need further testing.
+
+The matching **native-source.zip**, **SHA256SUMS_NATIVE.txt** and
+**NATIVE_RELEASE.json** are on the [v1.1.2 release page](https://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.2).
+The native source archive includes exact dependency sources and build scripts.
+See [NATIVE_BUILDING.md](NATIVE_BUILDING.md) for settings locations, native engine
+requirements and build instructions. Windows files remain unchanged. Android
+and Google Play are recorded in [TODO.txt](TODO.txt) for later.
+
 ## Playing and settings
 
 Fresh copies start with the built-in engine. Use **Chess Engine** to select an
 optional engine executable; the same control returns to Built-In. The engine
 choice and ELO target are saved locally in `settings.json`, which is excluded
-from public packages. See [ENGINE_GUIDE.md](ENGINE_GUIDE.md).
+from public packages. Windows keeps this beside the executable; macOS and Linux
+use the user settings folders described in [NATIVE_BUILDING.md](NATIVE_BUILDING.md).
+See [ENGINE_GUIDE.md](ENGINE_GUIDE.md).
 
 Hints retain legal destinations and use the selected engine at full analysis
 strength. Opponent ELO is separate. Built-in and below-native-floor strengths
@@ -48,7 +68,7 @@ enabled by this desktop release.
 
 ## Updating your existing installation
 
-Extract this release to a separate folder while the old game is running.
+For Windows, extract this release to a separate folder while the old game is running.
 After closing the old game yourself, copy your own `settings.json` into the new
 folder to retain ELO and the engine path. External engine files remain where
 you installed them. Do not publish personal settings or saved games. This
