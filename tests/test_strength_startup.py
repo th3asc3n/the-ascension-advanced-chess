@@ -116,7 +116,7 @@ class StrengthTests(unittest.TestCase):
     def test_saved_engine_can_be_replaced_by_basic_and_restored(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "settings.json"
-            executable = Path(folder) / "fixture.exe"
+            executable = Path(folder).resolve() / "fixture.exe"
             executable.write_text("Fixture only; never executed")
             preferences.save_elo(2400, path)
             preferences.save_engine_path(str(executable), path)

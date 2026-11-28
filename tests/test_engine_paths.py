@@ -14,7 +14,7 @@ from test_chess import game
 class EnginePathTests(unittest.TestCase):
     def test_nested_executables_are_discovered_without_executing_or_using_empty_placeholders(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             empty = root / "engines" / "Stockfish"
             empty.mkdir(parents=True)
             actual = root / "engines" / "Other" / "windows" / "engine.EXE"
@@ -28,7 +28,7 @@ class EnginePathTests(unittest.TestCase):
 
     def test_saved_engine_outside_app_wins_over_placeholder_folder(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             actual = root / "Installed Engine with spaces" / "engine.exe"
             actual.parent.mkdir()
             actual.touch()
@@ -39,7 +39,7 @@ class EnginePathTests(unittest.TestCase):
 
     def test_portable_relative_engine_is_resolved_from_app_not_working_directory(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             path = root / "engines" / "Engine with spaces" / "engine.exe"
             self.assertEqual(engine_reference(path, root), "engines/Engine with spaces/engine.exe")
             self.assertEqual(resolve_engine_path('"engines/Engine with spaces/engine.exe"', root), path)
@@ -65,7 +65,7 @@ class EnginePathTests(unittest.TestCase):
 
     def test_engine_launch_uses_its_own_resource_directory_and_absolute_path(self):
         with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
+            root = Path(directory).resolve()
             path = root / "engines" / "Resource Engine" / "engine.exe"
             path.parent.mkdir(parents=True)
             path.touch()

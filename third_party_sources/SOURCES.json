@@ -202,7 +202,10 @@
   "SDL2-2.32.10.tar.gz": {
     "url": "https://github.com/libsdl-org/SDL/releases/download/release-2.32.10/SDL2-2.32.10.tar.gz",
     "sha256": "5f5993c530f084535c65a6879e9b26ad441169b3e25d789d83287040a9ca5165",
-    "bytes": 7630262
+    "bytes": 7630262,
+    "upstream_sha512": "b67ebdb46bc3b41c974113937e15445e47a6e115692761e2812c3965e85b9ca4d804633de6369fa3dd36cc77f5d08655570c1707245b2c46f88114aa3238fd1b",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/sdl_libs/build-sdl2-libs.sh",
+    "original_archive_name": "SDL2-2.32.10.tar.gz"
   },
   "SDL2_image-2.8.12-pgce.tar.gz": {
     "url": "https://codeload.github.com/pygame-community/SDL_image/tar.gz/refs/tags/2.8.12-pgce",
@@ -212,12 +215,18 @@
   "SDL2_mixer-2.8.2.tar.gz": {
     "url": "https://github.com/libsdl-org/SDL_mixer/releases/download/release-2.8.2/SDL2_mixer-2.8.2.tar.gz",
     "sha256": "938dff531d00ace2296557a6599abe6f34599e2f34f0a4a08a397e2ccac8b8f7",
-    "bytes": 6000649
+    "bytes": 6000649,
+    "upstream_sha512": "9ea190a3e5a0dc3fc9c5a1d0b8aef4af7243559060c8c6d10b0da0defdafd8e78d584ad5ffc88d2e841cdf6886781f77e86b5c95abce6468ed877b372a57747b",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/sdl_libs/build-sdl2-libs.sh",
+    "original_archive_name": "SDL2_mixer-2.8.2.tar.gz"
   },
   "SDL2_ttf-2.24.0.tar.gz": {
     "url": "https://github.com/libsdl-org/SDL_ttf/releases/download/release-2.24.0/SDL2_ttf-2.24.0.tar.gz",
     "sha256": "0b2bf1e7b6568adbdbc9bb924643f79d9dedafe061fa1ed687d1d9ac4e453bfd",
-    "bytes": 13335900
+    "bytes": 13335900,
+    "upstream_sha512": "a0f94e26f0387385f13ec1eb08ddca677d4181969073a50af387a0dce9c7bdddf393c028c8084538e01f875e19790ef7ae9a00c5106bf7ca9d21f3fcf9eee885",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/sdl_libs/build-sdl2-libs.sh",
+    "original_archive_name": "SDL2_ttf-2.24.0.tar.gz"
   },
   "setuptools-84.0.0.tar.gz": {
     "url": "https://files.pythonhosted.org/packages/6d/44/f5da03a8ef95d369145c5bb53050e7877c9f3d312e128605fd9504829143/setuptools-84.0.0.tar.gz",
@@ -233,5 +242,207 @@
     "url": "https://github.com/dejavu-fonts/dejavu-fonts/releases/download/version_2_37/dejavu-fonts-ttf-2.37.tar.bz2",
     "sha256": "fa9ca4d13871dd122f61258a80d01751d603b4d3ee14095d65453b4e846e17d7",
     "bytes": 5429777
+  },
+  "pygame-ce-complete-2.5.8.tar.gz": {
+    "url": "https://codeload.github.com/pygame-community/pygame-ce/tar.gz/c8200a9eaa530f884a0a4c3384cefc48006e58be",
+    "sha256": "e34cbd6977a42be6bc865bcc6fd2e035c3954de461afdf5f4ae8e9f3e856e091",
+    "bytes": 5323252
+  },
+  "brotli-1.2.0.tar.gz": {
+    "url": "https://github.com/google/brotli/archive/refs/tags/v1.2.0.tar.gz",
+    "sha256": "816c96e8e8f193b40151dad7e8ff37b1221d019dbcb9c35cd3fadbfe6477dfec",
+    "bytes": 646315,
+    "upstream_sha512": "f94542afd2ecd96cc41fd21a805a3da314281ae558c10650f3e6d9ca732b8425bba8fde312823f0a564c7de3993bdaab5b43378edab65ebb798cefb6fd702256",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/brotli/build-brotli.sh",
+    "original_archive_name": "brotli-1.2.0.tar.gz"
+  },
+  "bzip2-1.0.8.tar.gz": {
+    "url": "https://sourceware.org/pub/bzip2/bzip2-1.0.8.tar.gz",
+    "sha256": "ab5a03176ee106d3f0fa90e381da478ddae405918153cca248e682cd0c4a2269",
+    "bytes": 810029,
+    "upstream_sha512": "083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/bzip2/build-bzip2.sh",
+    "original_archive_name": "bzip2-1.0.8.tar.gz"
+  },
+  "alsa-lib-1.2.16.1.tar.bz2": {
+    "url": "https://www.alsa-project.org/files/pub/lib/alsa-lib-1.2.16.1.tar.bz2",
+    "sha256": "f740db7f488255944ffd4428416ee3390a96742856916433df468c281436480e",
+    "bytes": 1130309,
+    "upstream_sha512": "2ddc5eef7fafe73ba6d8e4f79640a5aaa6e27aac2c77075fda9ee8ae61727bddfcda661e257057d8cf2f1647897d33153703f9ba913574ae7f1fbec53db3fa22",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/alsa/build-alsa.sh",
+    "original_archive_name": "alsa-lib-1.2.16.1.tar.bz2"
+  },
+  "fluidsynth-2.5.7.tar.gz": {
+    "url": "https://github.com/FluidSynth/fluidsynth/archive/v2.5.7.tar.gz",
+    "sha256": "ce27840221ab00dd59bf27e85ecbba480c6c2a7c9fbec4243658f68f59c07f4a",
+    "bytes": 2116769,
+    "upstream_sha512": "673edd454c912e2fb2b0848c4ab8c47b068f06d611df7e2bcb73d66f1457078024a474c1f45bac4ea2c63921131eea58ceb1efe3340e643895dc8979fb44da32",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/fluidsynth/build-fluidsynth.sh",
+    "original_archive_name": "fluidsynth-2.5.7.tar.gz"
+  },
+  "libpng-1.6.58.tar.gz": {
+    "url": "http://download.sourceforge.net/libpng/libpng-1.6.58.tar.gz",
+    "sha256": "8c9b05b675ca7301a458df2c2e46f26e1d41ff36b8863f8c33530bc58c2e6225",
+    "bytes": 1582074,
+    "upstream_sha512": "177d81fd1ba1a46ff64da7f24260814876bd0a27ee5bed6dc9dbdd1fe28f3a67cb6f11c74a68f8380a9a7ab0d95c0022b847b1a3e4d939f2a562274627205789",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/libpng/build-png.sh",
+    "original_archive_name": "libpng-1.6.58.tar.gz"
+  },
+  "freetype-2.14.3.tar.gz": {
+    "url": "https://github.com/pygame-community/pygame-ce/releases/download/2.1.3/freetype-2.14.3.tar.gz",
+    "sha256": "e61b31ab26358b946e767ed7eb7f4bb2e507da1cfefeb7a8861ace7fd5c899a1",
+    "bytes": 4134916,
+    "upstream_sha512": "e0cbdb2ba64ce0add42b02934e9253b942d4ead901a0c29610c81578d1e17d6c01400461f818c6b9dc87def429ddb6eabe840b0d77f1433308f1fccb776c0c80",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/freetype/build-freetype.sh",
+    "original_archive_name": "freetype-2.14.3.tar.gz"
+  },
+  "tiff-4.7.2.tar.gz": {
+    "url": "https://download.osgeo.org/libtiff/tiff-4.7.2.tar.gz",
+    "sha256": "672bd7d10aee4606171afb864f3570b83340f6a33e2c186dc0512f7145ffdf6a",
+    "bytes": 4083368,
+    "upstream_sha512": "bad66954a7e7e158c6dcbfc0e2d0032b8f3e2a354b6d0fdbb8038a7963e36c5b8a433dd4ee81c6c4dabfb50094152d440aa1f32b5299098c9ae29e55de2e41fc",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/libtiff/build-tiff.sh",
+    "original_archive_name": "tiff-4.7.2.tar.gz"
+  },
+  "libsamplerate-0.2.2.tar.xz": {
+    "url": "https://github.com/libsndfile/libsamplerate/releases/download/0.2.2/libsamplerate-0.2.2.tar.xz",
+    "sha256": "3258da280511d24b49d6b08615bbe824d0cacc9842b0e4caf11c52cf2b043893",
+    "bytes": 3319468,
+    "upstream_sha512": "d23ae54d23209ba22baae9e5fd178dd8e0e99205dada7e7c3a7b3a3d8cf816ed427a411bfeb008427f64da7767d645edce40811f238af11c8c386f5ef25a9f0c",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/libsamplerate/build-libsamplerate.sh",
+    "original_archive_name": "libsamplerate-0.2.2.tar.xz"
+  },
+  "libwebp-1.6.0.tar.gz": {
+    "url": "http://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz",
+    "sha256": "e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564",
+    "bytes": 4296070,
+    "upstream_sha512": "5c159d9760efcb92749092536daada22c0a73c20926c76097a5f0448ddbf874cf761324ca97925ca5f578b30477564b2b072b47667e504673797128b31cafcbf",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/libwebp/build-webp.sh",
+    "original_archive_name": "libwebp-1.6.0.tar.gz"
+  },
+  "libxmp-4.7.2.tar.gz": {
+    "url": "https://github.com/libxmp/libxmp/releases/download/libxmp-4.7.2/libxmp-4.7.2.tar.gz",
+    "sha256": "510a96eefd79e4558fb1fa41fb5494870328776b3f77563f94f61f241f64bde1",
+    "bytes": 857784,
+    "upstream_sha512": "f05d46fcb7ba8060f44964a366487b191ff6a4c379ecc3cb7b34977bfec803417ba6ef7eb1d08fb23bde59d5b10c898b4908093583a470cf3f0e5ec595d9f57a",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/libxmp/build-libxmp.sh",
+    "original_archive_name": "libxmp-4.7.2.tar.gz"
+  },
+  "fftw-3.3.10.tar.gz": {
+    "url": "https://www.fftw.org/fftw-3.3.10.tar.gz",
+    "sha256": "56c932549852cddcfafdab3820b0200c7742675be92179e59e6215b340e26467",
+    "bytes": 4144100,
+    "upstream_sha512": "2d34b5ccac7b08740dbdacc6ebe451d8a34cf9d9bfec85a5e776e87adf94abfd803c222412d8e10fbaa4ed46f504aa87180396af1b108666cde4314a55610b40",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/libsamplerate/build-libsamplerate.sh",
+    "original_archive_name": "fftw-3.3.10.tar.gz"
+  },
+  "mpg123-1.33.7.tar.bz2": {
+    "url": "https://downloads.sourceforge.net/sourceforge/mpg123/mpg123-1.33.7.tar.bz2",
+    "sha256": "31d0e35a4ca567ec9b5ebda6c3062bb4435d6d3eacd6ef0d95cadd7854dc03ee",
+    "bytes": 1126376,
+    "upstream_sha512": "694743802bb7be0f4a39bf62e681ae0bfed769cb87dc6c5b6fb5f9245966631efb5c5b9bd58588f7af55ced5d020f97c8a54993e71b5295bc45ebd152473f40e",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/mpg123/build-mpg123.sh",
+    "original_archive_name": "mpg123-1.33.7.tar.bz2"
+  },
+  "portmidi-2.0.7.tar.gz": {
+    "url": "https://github.com/PortMidi/portmidi/archive/refs/tags/v2.0.7.tar.gz",
+    "sha256": "43fa65b4ed7ebaa68b0028a538ba8b2ca4dc9b86a7e22ec48842070e010f823f",
+    "bytes": 190701,
+    "upstream_sha512": "da5c8ccdbd47c7318fffc26f2fa812c0ab8365ffd6e5b6cb25260b9d2dc42ecb41a0cf1de224e28b1ca99ce3b53773f7a16e7cce5c90a89975ef6a7d03c77638",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/portmidi/build-portmidi.sh",
+    "original_archive_name": "portmidi-2.0.7.tar.gz"
+  },
+  "libsndfile-1.2.2.tar.xz": {
+    "url": "https://github.com/libsndfile/libsndfile/releases/download/1.2.2/libsndfile-1.2.2.tar.xz",
+    "sha256": "3799ca9924d3125038880367bf1468e53a1b7e3686a934f098b7e1d286cdb80e",
+    "bytes": 730760,
+    "upstream_sha512": "a6e3ea3ac5d91befaa99f6a31a3fac44e7b7c11f1de4698167317a461d5a19a2651d47486a920b34400f18367b4f6173bf0c1c9ba80eb682cece1b5beee352a0",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/sndfile/build-sndfile.sh",
+    "original_archive_name": "libsndfile-1.2.2.tar.xz"
+  },
+  "SDL2_image-2.8.12.tar.gz": {
+    "url": "https://github.com/libsdl-org/SDL_image/releases/download/release-2.8.12/SDL2_image-2.8.12.tar.gz",
+    "sha256": "393f5efb50536ec13ca4f4affb69cc9966d3c3f969e6c5e701faddf9f9785381",
+    "bytes": 6874993,
+    "upstream_sha512": "c2574d83f8ee89b97cc992fe6a579c87a1b9a1aa7a8a3cfb6bf58f10d3880a157d70cd053767cc2ade1bd124e102356a50274d688e24b2e04a375588e54114ac",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/sdl_libs/build-sdl2-libs.sh",
+    "original_archive_name": "SDL2_image-2.8.12.tar.gz"
+  },
+  "wavpack-5.9.0.tar.xz": {
+    "url": "https://github.com/dbry/WavPack/releases/download/5.9.0/wavpack-5.9.0.tar.xz",
+    "sha256": "b5291bc4e6d69ebbd3da3800c5bf4a70f19bb92679b23e09b3b612c1e648d1ff",
+    "bytes": 812996,
+    "upstream_sha512": "04c07d98c806926fb91df0267f5c994444503d875222d54990af60e987580bf4c3cc283c3c35381d04aee6e0c175277d87157d87c840bb90fc830dd3f82b9e3e",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/wavpack/build-wavpack.sh",
+    "original_archive_name": "wavpack-5.9.0.tar.xz"
+  },
+  "zlib-ng-2.3.3.tar.gz": {
+    "url": "https://github.com/zlib-ng/zlib-ng/archive/refs/tags/2.3.3.tar.gz",
+    "sha256": "f9c65aa9c852eb8255b636fd9f07ce1c406f061ec19a2e7d508b318ca0c907d1",
+    "bytes": 2447397,
+    "upstream_sha512": "e2057c764f1d5aaee738edee7e977182c5b097e3c95489dcd8de813f237d92a05daaa86d68d44b331d9fec5d1802586a8f6cfb658ba849874aaa14e72a8107f5",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/zlib-ng/build-zlib-ng.sh",
+    "original_archive_name": "zlib-ng-2.3.3.tar.gz"
+  },
+  "harfbuzz-14.3.0.tar.xz": {
+    "url": "https://github.com/harfbuzz/harfbuzz/releases/download/14.3.0/harfbuzz-14.3.0.tar.xz",
+    "sha256": "16070d77cfc4ba1f1e7327e83bf9b3f55898081cabdb94e56a33e04fc8874eae",
+    "bytes": 19819024,
+    "upstream_sha512": "ec65064fae210a0d67e7a48cd3d075919e8e6891adff85a2ae8cf2dbe6b422c6764e236f3251c9f7ea37b4231469e54118bdc8c5be7a6e0aa17b58bd5b427d75",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/freetype/build-freetype.sh",
+    "original_archive_name": "harfbuzz-14.3.0.tar.xz"
+  },
+  "macholib-1.16.4.tar.gz": {
+    "url": "https://files.pythonhosted.org/packages/10/2f/97589876ea967487978071c9042518d28b958d87b17dceb7cdc1d881f963/macholib-1.16.4.tar.gz",
+    "sha256": "f408c93ab2e995cd2c46e34fe328b130404be143469e41bc366c807448979362",
+    "bytes": 59427
+  },
+  "native-libjpeg-turbo-3.1.4.1.tar.gz": {
+    "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.1.4.1/libjpeg-turbo-3.1.4.1.tar.gz",
+    "sha256": "ecae8008e2cc9ade2f2c1bb9d5e6d4fb73e7c433866a056bd82980741571a022",
+    "bytes": 2528617,
+    "upstream_sha512": "d82c2c2bd8abb1b88a245cece407a4cf65c378003e105a99a20ae4e7e3a7282b64874c3e7d8c003e83b43c990d43f860066e6ac57c143f8b3b9732d6bca7d94a",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/libjpegturbo/build-jpeg-turbo.sh",
+    "original_archive_name": "libjpeg-turbo-3.1.4.1.tar.gz"
+  },
+  "flac-1.5.0.tar.xz": {
+    "url": "http://downloads.xiph.org/releases/flac/flac-1.5.0.tar.xz",
+    "sha256": "f2c1c76592a82ffff8413ba3c4a1299b6c7ab06c734dee03fd88630485c2b920",
+    "bytes": 1078872,
+    "upstream_sha512": "34c9193b804e990b0828a5759e4d7ef1d1859174262d3b305d03e65285edb35c7f429e8071d9dd2c6da0c16e842b40b439bf215704636ae15dd5886151f0d17a",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/flac/build-flac.sh",
+    "original_archive_name": "flac-1.5.0.tar.xz"
+  },
+  "libogg-1.3.6.tar.gz": {
+    "url": "http://downloads.xiph.org/releases/ogg/libogg-1.3.6.tar.gz",
+    "sha256": "83e6704730683d004d20e21b8f7f55dcb3383cdf84c0daedf30bde175f774638",
+    "bytes": 604469,
+    "upstream_sha512": "5e4a136506a8ce5ca55dfd7426303631285e3e001b52963ac66582cbfb59095a0f07e2df94e733d5f4037cc5416bc091f75a85bee3db6056d806f8fe30a0e28a",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/ogg/build-ogg.sh",
+    "original_archive_name": "libogg-1.3.6.tar.gz"
+  },
+  "opusfile-0.12.tar.gz": {
+    "url": "http://downloads.xiph.org/releases/opus/opusfile-0.12.tar.gz",
+    "sha256": "118d8601c12dd6a44f52423e68ca9083cc9f2bfe72da7a8c1acb22a80ae3550b",
+    "bytes": 471354,
+    "upstream_sha512": "e25e6968a3183ac0628ce1000840fd6f9f636e92ba984d6a72b76fb2a98ec632d2de4c66a8e4c05ef30655c2a4a13ab35f89606fa7d79a54cfa8506543ca57af",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/opus/build-opus.sh",
+    "original_archive_name": "opusfile-0.12.tar.gz"
+  },
+  "libvorbis-1.3.7.tar.gz": {
+    "url": "http://downloads.xiph.org/releases/vorbis/libvorbis-1.3.7.tar.gz",
+    "sha256": "0e982409a9c3fc82ee06e08205b1355e5c6aa4c36bca58146ef399621b0ce5ab",
+    "bytes": 1658963,
+    "upstream_sha512": "8a83ac9e9197f32fad4430946dba3927921320492f9e96cda546e8eb3981e2664da97f77e43cb197577ec056437785168ca7c4138f8bf7f2ba93899846932eb2",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/ogg/build-ogg.sh",
+    "original_archive_name": "libvorbis-1.3.7.tar.gz"
+  },
+  "opus-1.6.1.tar.gz": {
+    "url": "http://downloads.xiph.org/releases/opus/opus-1.6.1.tar.gz",
+    "sha256": "6ffcb593207be92584df15b32466ed64bbec99109f007c82205f0194572411a1",
+    "bytes": 10472813,
+    "upstream_sha512": "93742e86b2eb222808a5055e62627d142e6e7347b3d5aebb4d39b45df78ed7d437746c51eb24d724a7c865d064e9d16f4541a4ce6a82fcf7dcc23427d2252e16",
+    "upstream_build_script": "buildconfig/manylinux-build/docker_base/opus/build-opus.sh",
+    "original_archive_name": "opus-1.6.1.tar.gz"
   }
 }

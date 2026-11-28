@@ -32,7 +32,7 @@ def build():
     args=[sys.executable,'-m','PyInstaller','--noconfirm','--clean','--onedir','--noupx','--name',NAME,
           '--distpath',WORK/'dist','--workpath',WORK/'work','--specpath',WORK,
           '--paths',ROOT,'--paths',source,'--hidden-import','native_ui_checks',
-          '--collect-data','pygame','--add-data',str(ROOT/'data')+os.pathsep+'data',source/'native_entry.py']
+          '--add-data',str(ROOT/'data')+os.pathsep+'data',source/'native_entry.py']
     if sys.platform=='darwin':
         args[3:3]=['--windowed','--osx-bundle-identifier','biz.theascension.advancedchess']
     run(*args)
@@ -59,6 +59,22 @@ def build():
     for name in ('LICENSE','COPYRIGHT.txt','THIRD_PARTY_NOTICES.md','ENGINE_GUIDE.md','DISTRIBUTING.md','BUILDING.md'):
         shutil.copy2(ROOT/name,package/name)
     shutil.copytree(ROOT/'LICENSES',package/'LICENSES',dirs_exist_ok=True)
+    system_packages={}
+    if sys.platform=='linux':
+        for library in (bundle/'_internal').glob('*.so*'):
+            if not library.is_file():continue
+            candidates=list(Path('/usr/lib/x86_64-linux-gnu').glob(library.name))+list(Path('/lib/x86_64-linux-gnu').glob(library.name))
+            for original in candidates:
+                if digest(original)!=digest(library):continue
+                query=subprocess.run(['dpkg-query','-S',str(original)],capture_output=True,text=True)
+                if query.returncode:continue
+                owner=query.stdout.split(': ',1)[0]
+                fields=subprocess.check_output(['dpkg-query','-W','-f=${source:Package}\t${source:Version}\t${Version}',owner],text=True).split('\t')
+                system_packages[owner]={'source_package':fields[0],'source_version':fields[1],'binary_version':fields[2]}
+                notice=Path('/usr/share/doc')/owner.split(':')[0]/'copyright'
+                if notice.is_file():
+                    dest=package/'LICENSES/system-packages'/owner/'copyright';dest.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(notice,dest)
+                break
     (package/'engines').mkdir(exist_ok=True)
     shutil.copy2(ROOT/'engines/README.txt',package/'engines/README.txt')
     instructions=f'''{NAME} v1.1.2 — {label}\n© 2026 The Ascension\n\n'''
@@ -83,7 +99,7 @@ def build():
                'pygame':pygame.version.ver,'sdl':pygame.get_sdl_version(),'sdl_image':pygame.image.get_sdl_image_version(),
                'sdl_ttf':pygame.font.get_sdl_ttf_version(),'sdl_mixer':pygame.mixer.get_sdl_mixer_version(),
                'packages':{n:importlib.metadata.version(n) for n in ('pygame-ce','chess','pyinstaller')},
-               'runtime_libraries':libraries,'native_checks':report['checks'],'personal_settings_or_engines_bundled':False}
+               'runtime_libraries':libraries,'system_packages':system_packages,'native_checks':report['checks'],'personal_settings_or_engines_bundled':False}
     (OUT/(prefix+'.json')).write_text(json.dumps(inventory,indent=2),encoding='utf-8')
     shutil.copytree(reportdir,OUT/(prefix+'-checks'),dirs_exist_ok=True,ignore=shutil.ignore_patterns('settings.json'))
     print(json.dumps({k:v for k,v in inventory.items() if k not in ('runtime_libraries','native_checks')},indent=2),flush=True)
