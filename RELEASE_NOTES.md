@@ -2,6 +2,15 @@ The Ascension Advanced Chess v1.1.2
 
 © 2026 The Ascension · GPL-3.0-or-later
 
+Packaging revision 2 (2026-11-28): the Windows download now uses the cleaned
+runtime layout. The v1.1.2 executable and app features are unchanged. Duplicate
+DLLs, type stubs, unused Tcl timezone data and developer reports are excluded;
+tests, loose source and the inactive online prototype are supplied in the source
+materials rather than the installed app. Build and package rules enforce these
+exclusions, with regression tests and a file-by-file release audit. Licenses,
+copyright, corresponding source and main documentation are retained. Personal
+settings and third-party engine files are excluded from both release ZIPs.
+
 Download **the-ascension-advanced-chess-v1.1.2-windows-x64.zip** for Windows 10/11 x64.
 Extract the entire ZIP and launch **The Ascension Advanced Chess.exe** with its
 _internal folder beside it. The Microsoft Visual C++ v14 x64 runtime is a system

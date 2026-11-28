@@ -12,6 +12,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+from tools.runtime_layout import trim_generated_runtime
 
 ROOT = Path(__file__).resolve().parent
 VERSION = "1.1.2"
@@ -56,6 +57,8 @@ def build():
          "--collect-data", "pygame", "--add-data", str(ROOT / "data") + ";data",
          ROOT / "advanced_chess.pyw"])
     app = STAGING / "dist" / "The Ascension Advanced Chess"
+    trimmed = trim_generated_runtime(app, STAGING / "dist")
+    print("Excluded non-runtime build files:", len(trimmed), flush=True)
     exe = app / "The Ascension Advanced Chess.exe"
     if not exe.is_file():
         raise RuntimeError("Build did not create The Ascension Advanced Chess.exe")

@@ -1,0 +1,4 @@
+Complete corresponding source, tests, build scripts, dependency source archives and notices:
+https://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.2
+Download the-ascension-advanced-chess-v1.1.2-source.zip from that same release alongside this Windows ZIP.
+Source is offered at no additional charge. GPL rights and upstream terms are in LICENSE and LICENSES.

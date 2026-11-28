@@ -87,3 +87,14 @@ Keep both ZIPs and SHA256SUMS.txt together on the release download page.
 Unrelated pygame example/test/documentation data and Microsoft system DLLs are
 excluded from the Windows runtime ZIP; the complete upstream pygame source is
 retained in the source ZIP. The game runtime, fallback font and features remain.
+
+The shared tools/runtime_layout.py rules also exclude type-checking metadata,
+unused Tcl named-timezone data and byte-identical duplicate DLLs. pygame's own
+DLL copies remain beside its extensions. The build trims its generated runtime
+before copying it; the Windows packager applies the same rules independently.
+Only the executable, runtime, licenses, main documentation and one engine README
+are allowed in the Windows ZIP. Tests, the inactive online prototype, loose
+source and developer manifests stay in development/source materials. Packaging
+audits both ZIPs, verifies every file and all 45 upstream source archives, and
+fails if settings, saved games or engine files enter either upload. Build and
+package audit reports are kept outside the Windows app directory.

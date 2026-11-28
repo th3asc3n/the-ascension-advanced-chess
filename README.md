@@ -43,9 +43,8 @@ replays the finish from the current position. Extra Hint clicks do not rewind
 replay. Mate-in-one hints and Show Solution loop demonstrations until a puzzle
 routine is selected. Games retains its panel while a setup or variant is played.
 
-The online directory is an experimental, local test fixture. Production online
-play and existing website sign-in are developed separately and are not enabled
-by this desktop release.
+Online play and existing website sign-in are developed separately and are not
+enabled by this desktop release.
 
 ## Updating your existing installation
 
