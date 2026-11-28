@@ -444,5 +444,47 @@
     "upstream_sha512": "93742e86b2eb222808a5055e62627d142e6e7347b3d5aebb4d39b45df78ed7d437746c51eb24d724a7c865d064e9d16f4541a4ce6a82fcf7dcc23427d2252e16",
     "upstream_build_script": "buildconfig/manylinux-build/docker_base/opus/build-opus.sh",
     "original_archive_name": "opus-1.6.1.tar.gz"
+  },
+  "tk9.0.3-src.tar.gz": {
+    "url": "https://prdownloads.sourceforge.net/tcl/tk9.0.3-src.tar.gz",
+    "sha256": "bf344efadb618babb7933f69275620f72454d1c8220130da93e3f7feb0efbf9b",
+    "bytes": 4644835,
+    "recipe": "Python-3.14.6/Mac/BuildScript/build-installer.py"
+  },
+  "xz-5.2.3.tar.gz": {
+    "url": "https://tukaani.org/xz/xz-5.2.3.tar.gz",
+    "sha256": "71928b357d0a09a12a4b4c5fafca8c31c19b0e7d3b8ebb19622e96f26dbf28cb",
+    "bytes": 1490665,
+    "recipe": "Python-3.14.6/Mac/BuildScript/build-installer.py"
+  },
+  "ncurses-6.5.tar.gz": {
+    "url": "https://ftp.gnu.org/gnu/ncurses/ncurses-6.5.tar.gz",
+    "sha256": "136d91bc269a9a5785e5f9e980bc76ab57428f604ce3e5a5a90cebc767971cc6",
+    "bytes": 3688489,
+    "recipe": "Python-3.14.6/Mac/BuildScript/build-installer.py"
+  },
+  "mpdecimal-4.0.1.tar.gz": {
+    "url": "https://www.bytereef.org/software/mpdecimal/releases/mpdecimal-4.0.1.tar.gz",
+    "sha256": "96d33abb4bb0070c7be0fed4246cd38416188325f820468214471938545b1ac8",
+    "bytes": 316268,
+    "recipe": "Python-3.14.6/Mac/BuildScript/build-installer.py"
+  },
+  "sqlite-autoconf-3500400.tar.gz": {
+    "url": "https://www.sqlite.org/2025/sqlite-autoconf-3500400.tar.gz",
+    "sha256": "a3db587a1b92ee5ddac2f66b3edb41b26f9c867275782d46c3a088977d6a5b18",
+    "bytes": 3173050,
+    "recipe": "Python-3.14.6/Mac/BuildScript/build-installer.py"
+  },
+  "tcl9.0.3-src.tar.gz": {
+    "url": "https://prdownloads.sourceforge.net/tcl/tcl9.0.3-src.tar.gz",
+    "sha256": "2537ba0c86112c8c953f7c09d33f134dd45c0fb3a71f2d7f7691fd301d2c33a6",
+    "bytes": 11922915,
+    "recipe": "Python-3.14.6/Mac/BuildScript/build-installer.py"
+  },
+  "openssl-3.5.7.tar.gz": {
+    "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.7/openssl-3.5.7.tar.gz",
+    "sha256": "a8c0d28a529ca480f9f36cf5792e2cd21984552a3c8e4aa11a24aa31aeac98e8",
+    "bytes": 53153930,
+    "recipe": "Python-3.14.6/Mac/BuildScript/build-installer.py"
   }
 }

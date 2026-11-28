@@ -62,8 +62,8 @@ def build():
     label=('macos-'+arch+'-unsigned-preview') if sys.platform=='darwin' else 'linux-'+arch
     prefix='the-ascension-advanced-chess-v1.1.2-'+label
     package=WORK/prefix;package.mkdir(exist_ok=True)
-    shutil.copytree(bundle,package/bundle.name,symlinks=True,dirs_exist_ok=True)
-    for name in ('LICENSE','COPYRIGHT.txt','THIRD_PARTY_NOTICES.md','ENGINE_GUIDE.md','DISTRIBUTING.md','BUILDING.md'):
+    shutil.copytree(bundle,package/bundle.name if sys.platform=='darwin' else package,symlinks=True,dirs_exist_ok=True)
+    for name in ('LICENSE','COPYRIGHT.txt','THIRD_PARTY_NOTICES.md','ENGINE_GUIDE.md','DISTRIBUTING.md','BUILDING.md','NATIVE_BUILDING.md'):
         shutil.copy2(ROOT/name,package/name)
     shutil.copytree(ROOT/'LICENSES',package/'LICENSES',dirs_exist_ok=True)
     system_packages={}
@@ -88,7 +88,7 @@ def build():
     if sys.platform=='darwin':
         instructions+='Unsigned preview: no Apple Developer ID signature or notarization.\nTested on a GitHub macOS runner; physical Mac/Gatekeeper approval is not certified.\nKeep this folder together. Open the .app to play.\nSettings: ~/Library/Application Support/The Ascension Advanced Chess/settings.json\n'
     else:
-        instructions+='Linux x64 portable build. Run ./"The Ascension Advanced Chess"/"The Ascension Advanced Chess"\nBuilt/tested on Ubuntu 22.04. Other distributions/desktop combinations need verification.\nSettings: $XDG_CONFIG_HOME/the-ascension-advanced-chess/settings.json (default ~/.config).\n'
+        instructions+='Linux x64 portable build. Run ./"The Ascension Advanced Chess"\nBuilt/tested on Ubuntu 22.04. Other distributions/desktop combinations need verification.\nSettings: $XDG_CONFIG_HOME/the-ascension-advanced-chess/settings.json (default ~/.config).\n'
     instructions+='\nUse a trusted native UCI engine for this OS/CPU; Windows .exe files do not run here.\nNo external chess engine or personal settings are included.\nComplete corresponding source: the-ascension-advanced-chess-v1.1.2-native-source.zip\nhttps://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.2\nGPL-3.0-or-later; see LICENSE, LICENSES and accompanying corresponding source.\n'
     (package/'README.txt').write_text(instructions,encoding='utf-8')
     if sys.platform=='darwin':

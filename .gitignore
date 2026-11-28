@@ -21,4 +21,5 @@ third_party_sources/*.tar.gz
 third_party_sources/*.tar.xz
 third_party_sources/*.tar.bz2
 third_party_sources/*.zip
+third_party_sources/ubuntu-jammy/
 *.log

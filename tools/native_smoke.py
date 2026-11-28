@@ -17,6 +17,7 @@ def verify_window(game,out):
         root=tkinter.Tk();root.withdraw();root.update_idletasks()
         version=root.tk.call('info','patchlevel')
         root.destroy()
+        game.layout_buttons(game.get_layout()[1])
         for _ in range(20):
             pygame.event.pump();game.draw_game();time.sleep(.025)
         pygame.image.save(game.screen,str(out/'native-window.png'))
