@@ -11,8 +11,8 @@ from tools.runtime_layout import APP_EXE, checked_file, digest, windows_files
 
 NAME = "The Ascension Advanced Chess"
 PREFIX = "the-ascension-advanced-chess-v1.1.2"
-PACKAGING_REVISION = 2
-SOURCE_TREES = {".github", "data", "tests", "tools", "verification", "online", "LICENSES", "third_party_sources", "vendor"}
+PACKAGING_REVISION = 3
+SOURCE_TREES = {".github", "assets", "data", "tests", "tools", "verification", "online", "LICENSES", "third_party_sources", "vendor"}
 SOURCE_ROOT_FILES = {
     ".gitattributes", ".gitignore", "BUILD_WINDOWS_EXE.cmd", "requirements-build.txt",
     "requirements-build.lock", "LICENSE", "COPYRIGHT.txt", "SOURCE.txt", "START HERE.txt",
@@ -37,7 +37,9 @@ def source_files(root):
                 continue
             if path.name.casefold() in ("settings.json", "online_chess_handoff.txt", "crash_report.txt"):
                 continue
-            if path.suffix.casefold() in (".exe", ".dll", ".pyd", ".pyc", ".pyo", ".pgn", ".log", ".sqlite", ".png"):
+            if path.suffix.casefold() in (".exe", ".dll", ".pyd", ".pyc", ".pyo", ".pgn", ".log", ".sqlite"):
+                continue
+            if path.suffix.casefold() == ".png" and relative.as_posix() not in ("assets/icon/ivory-king-original.png", "data/app_icon.png"):
                 continue
             if tree == "verification" and path.suffix != ".py" and path.name != "README.txt":
                 continue

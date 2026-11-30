@@ -41,6 +41,7 @@ class PackagingTests(unittest.TestCase):
                          "advanced_chess.pyw", "INSTALLATION.txt", "RELEASE_CHECKS.json",
                          "_internal/pygame/typing.pyi", "_internal/pygame/py.typed",
                          "_internal/pygame/tests/test.py", "_internal/pygame/docs/index.html",
+                         "_internal/data/fonts/DejaVuSans.ttf",
                          "_internal/_tcl_data/tzdata/America/New_York", "_internal/api-ms-win-test.dll"):
                 self.write(root, name, b"PRIVATE_OR_REDUNDANT_CANARY")
             for name in ("_internal/SDL2.dll", "_internal/pygame/SDL2.dll"):
@@ -95,17 +96,21 @@ class PackagingTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             for name in ("advanced_chess.pyw", "build_windows.py", "tests/test_rules.py",
-                         "third_party_sources/exact-source.tar.gz", "LICENSES/COPYING", "engines/README.txt"):
+                         "third_party_sources/exact-source.tar.gz", "LICENSES/COPYING", "engines/README.txt",
+                         "assets/icon/ivory-king-original.png", "assets/icon/app_icon.ico", "data/app_icon.png"):
                 self.write(root, name)
             for name in ("settings.json", "tests/settings.json", "engines/Stockfish/engine.exe",
                          "engines/Stockfish/network.nnue", "engines/Other_UCI_Engine/placeholder.txt",
-                         ".build/secret.txt", "verification/report.json", "tests/__pycache__/cache.pyc"):
+                         ".build/secret.txt", "verification/report.json", "tests/__pycache__/cache.pyc",
+                         "verification/screenshot.png", "data/private-screenshot.png"):
                 self.write(root, name, b"private")
             selected = {relative.as_posix() for _, relative in source_files(root)}
             self.assertIn("tests/test_rules.py", selected)
             self.assertIn("third_party_sources/exact-source.tar.gz", selected)
+            for name in ("assets/icon/ivory-king-original.png", "assets/icon/app_icon.ico", "data/app_icon.png"):
+                self.assertIn(name, selected)
             self.assertEqual({n for n in selected if n.startswith("engines/")}, {"engines/README.txt"})
-            self.assertFalse(any("settings.json" in n or "secret" in n or "report.json" in n or "__pycache__" in n for n in selected))
+            self.assertFalse(any("settings.json" in n or "secret" in n or "report.json" in n or "__pycache__" in n or "screenshot" in n for n in selected))
 
     def test_path_traversal_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

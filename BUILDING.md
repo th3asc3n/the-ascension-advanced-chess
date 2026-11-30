@@ -78,6 +78,12 @@ than being relicensed or mirrored as part of this app's source.
 
 ## Packaging
 
+The approved Ivory King icon is embedded from `assets/icon/app_icon.ico` and used
+by the window from `data/app_icon.png`. Both files are included in source.
+To regenerate their sizes from the original PNG, run
+`python tools/make_app_icon.py` with the pinned build environment. Icon provenance
+and the original generation prompt are in `assets/icon/README.md`.
+
 tools/package_release.py creates a clean Windows archive and complete source
 archive under dist/. It excludes settings, games, caches, build environments,
 Git metadata, old verification records and external engines. License files and
@@ -95,6 +101,6 @@ before copying it; the Windows packager applies the same rules independently.
 Only the executable, runtime, licenses, main documentation and one engine README
 are allowed in the Windows ZIP. Tests, the inactive online prototype, loose
 source and developer manifests stay in development/source materials. Packaging
-audits both ZIPs, verifies every file and all 45 upstream source archives, and
+audits both ZIPs, verifies every file and all pinned upstream source archives, and
 fails if settings, saved games or engine files enter either upload. Build and
 package audit reports are kept outside the Windows app directory.

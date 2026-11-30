@@ -51,7 +51,7 @@ def build():
     VarFileInfo([VarStruct('Translation', [1033,1200])])])
 ''', encoding="utf-8")
     run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--onedir",
-         "--windowed", "--noupx", "--icon", "NONE", "--name", "The Ascension Advanced Chess",
+         "--windowed", "--noupx", "--icon", ROOT / "assets/icon/app_icon.ico", "--name", "The Ascension Advanced Chess",
          "--distpath", STAGING / "dist", "--workpath", STAGING / "work",
          "--specpath", STAGING, "--version-file", metadata,
          "--collect-data", "pygame", "--add-data", str(ROOT / "data") + ";data",
@@ -106,7 +106,8 @@ def build():
     files = list((ROOT / "_internal").rglob("*")) + list((ROOT / "data").glob("*"))
     files += [ROOT / n for n in ("The Ascension Advanced Chess.exe", "advanced_chess.pyw", "opening_catalog.py",
                                 "position_analysis.py", "move_advice.py", "chess_panels.py", "chess_rules.py", "chess_preferences.py", "build_windows.py", "TODO.txt",
-                                "opening_browser.py", "puzzle_training.py", "puzzle_coach.py", "chess_variants.py", "game_clock.py", "strength_levels.py", "window_startup.py", "engine_paths.py", "UPGRADE_CHECKLIST.txt")]
+                                "opening_browser.py", "puzzle_training.py", "puzzle_coach.py", "chess_variants.py", "game_clock.py", "strength_levels.py", "window_startup.py", "engine_paths.py", "platform_support.py", "engine_picker_worker.py", "UPGRADE_CHECKLIST.txt")]
+    files += [ROOT / "assets/icon/app_icon.ico", ROOT / "assets/icon/ivory-king-original.png"]
     files += [p for p in (ROOT / "online").rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix in (".py", ".html", ".css", ".js", ".txt")]
     for path in sorted(files):
         if path.is_file():

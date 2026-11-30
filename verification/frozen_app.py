@@ -65,7 +65,7 @@ def load_installed_code(settings_file=None):
     passed("Staged executable and manifest integrity", files=len(manifest["files"]))
     archive = CArchiveReader(str(ROOT / "The Ascension Advanced Chess.exe"))
     pyz = archive.open_embedded_archive("PYZ.pyz")
-    for name in ("strength_levels", "window_startup", "engine_paths", "game_clock", "chess_rules", "position_analysis", "opening_catalog", "move_advice", "chess_panels", "puzzle_training", "puzzle_coach", "chess_variants", "opening_browser", "chess_preferences"):
+    for name in ("platform_support", "strength_levels", "window_startup", "engine_paths", "game_clock", "chess_rules", "position_analysis", "opening_catalog", "move_advice", "chess_panels", "puzzle_training", "puzzle_coach", "chess_variants", "opening_browser", "chess_preferences"):
         module = types.ModuleType(name)
         module.__file__ = str(ROOT / "_internal" / (name + ".py"))
         sys.modules[name] = module

@@ -43,6 +43,9 @@ def excluded_runtime(relative):
         return True
     if parts[:3] in (("_internal", "pygame", "docs"), ("_internal", "pygame", "examples"), ("_internal", "pygame", "tests")):
         return True
+    # Native ports bundle fallback fonts; Windows continues to use system fonts.
+    if parts[:3] == ("_internal", "data", "fonts"):
+        return True
     # No app feature uses Tcl named-zone conversions; native picker/local time
     # and Python's monotonic chess clocks are checked without this database.
     return parts[:3] == ("_internal", "_tcl_data", "tzdata")

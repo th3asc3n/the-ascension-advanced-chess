@@ -14,6 +14,10 @@ Windows 10/11 x64 and the Microsoft Visual C++ v14 x64 runtime are required.
 Use the [official Microsoft runtime installer](https://aka.ms/vc14/vc_redist.x64.exe)
 if it is not already installed. Microsoft system DLLs are not redistributed here.
 
+Windows packaging revision 3 adds the selected Ivory King icon to the EXE and
+application window. Shortcuts inherit the embedded icon; existing Windows icon
+caches may need refreshing. The application version remains v1.1.2.
+
 The source ZIP on the same release includes application source, tests, build
 scripts, the exact upstream source archives and their checksums. Both assets
 must remain available together when redistributing this release.

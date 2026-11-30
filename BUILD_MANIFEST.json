@@ -2,9 +2,9 @@
   "application": "The Ascension Advanced Chess v1.1.2",
   "copyright": "\u00a9 2026 The Ascension",
   "build_mode": "PyInstaller onedir + windowed + noupx (unsigned)",
-  "built_at_utc": "2026-11-28T14:00:28.927538+00:00",
-  "source_sha256": "397445CAFA0FCC0C4B3E1CE82CDCD5096C47D0EC20A7C4C5DF904E6058339962",
-  "exe_sha256": "61194ECB40BD7FC4DA5BA32EDDCBA9AB8CBB775BE25FBCD52D63C1FC6D555812",
+  "built_at_utc": "2026-11-30T21:24:26.839868+00:00",
+  "source_sha256": "66469CA6CDBAB42F9C8BA571144F198737300537D64AEEE616D1F0536E1C2CF2",
+  "exe_sha256": "F3D05128220ED1642F2F2CD42CDE7A28E5EC394F29E5AB6119D76CD1E856E5E3",
   "windows_subsystem": "GUI (no console)",
   "opening_data_commit": "48a8c0e733facfdc9a3723fe882e51ec28014074",
   "packages": {
@@ -4907,12 +4907,17 @@
     {
       "path": "_internal/base_library.zip",
       "size": 1394480,
-      "sha256": "AEA8E6AD27EEBAD8CA93DEB8D69A62AC3A3F0615A2FA989D549D6DBFEFFA3E39"
+      "sha256": "FC2B806788BF68C8C7C528D92B0EE48829C8F5C2BBA2452D0EF52F5530A55224"
     },
     {
       "path": "_internal/data/a.tsv",
       "size": 67257,
       "sha256": "3282E4C9155289A29224F9A85FBA0DECB46EFA35C2FA5E39662D2AC48FB0F793"
+    },
+    {
+      "path": "_internal/data/app_icon.png",
+      "size": 66208,
+      "sha256": "F15C3B48684F8B8A247BD5B0DF2F9B3FC982DD1D08FFE58CE474E585D7C50DEE"
     },
     {
       "path": "_internal/data/b.tsv",
@@ -4943,6 +4948,16 @@
       "path": "_internal/data/e.tsv",
       "size": 44061,
       "sha256": "48C6F6645B031A5937C8386839DEBAB0E2E48837251687BA1AFB6369677F8546"
+    },
+    {
+      "path": "_internal/data/fonts/DejaVuSans.ttf",
+      "size": 757076,
+      "sha256": "7DA195A74C55BEF988D0D48F9508BD5D849425C1770DBA5D7BFC6CE9ED848954"
+    },
+    {
+      "path": "_internal/data/fonts/DejaVuSansMono.ttf",
+      "size": 340712,
+      "sha256": "B4A6C3E4FAAB8773F4FF761D56451646409F29ABEDD68F05D38C2DF667D3C582"
     },
     {
       "path": "_internal/data/puzzles.json",
@@ -6966,23 +6981,33 @@
     },
     {
       "path": "advanced_chess.pyw",
-      "size": 87730,
-      "sha256": "397445CAFA0FCC0C4B3E1CE82CDCD5096C47D0EC20A7C4C5DF904E6058339962"
+      "size": 88318,
+      "sha256": "66469CA6CDBAB42F9C8BA571144F198737300537D64AEEE616D1F0536E1C2CF2"
+    },
+    {
+      "path": "assets/icon/app_icon.ico",
+      "size": 99828,
+      "sha256": "477744797672FB37FC21BE1B90C46CC7A11E4C7258348C5C458F41207DB4AF82"
+    },
+    {
+      "path": "assets/icon/ivory-king-original.png",
+      "size": 1707769,
+      "sha256": "FBEAA8C1AF25B1886A34556F748D1766C16A60E740FE834E95C0160A01B918B3"
     },
     {
       "path": "build_windows.py",
-      "size": 6417,
-      "sha256": "973012D47F49841F09BCBFE9D7089B6047073F682099398CD1D9FDBBF53C51DF"
+      "size": 6778,
+      "sha256": "889636832DE2F5D3E62EACA70EF40D9B0A23458B4A42567DF4DCBAC63BC7313F"
     },
     {
       "path": "chess_panels.py",
-      "size": 7668,
-      "sha256": "BA5FA7A4FCFA899D25181D84225D816FDAA0261D80A7BB201257C9B85DD3712D"
+      "size": 7721,
+      "sha256": "BADDB6EAE9495B260618A299106B2F002FD3B86ED8D8BDBA4FAB6FEAA930C872"
     },
     {
       "path": "chess_preferences.py",
-      "size": 2701,
-      "sha256": "2B5EFE1DCC6C25D58E5F73C36DF349A0576B4CA2651B96FFEDBF10593F0C391D"
+      "size": 2493,
+      "sha256": "AE27134FDD5A4A8EC3C631CA272701085FEADC6265D0B0A43353E3F9ADF8E75E"
     },
     {
       "path": "chess_rules.py",
@@ -6998,6 +7023,11 @@
       "path": "data/a.tsv",
       "size": 67257,
       "sha256": "3282E4C9155289A29224F9A85FBA0DECB46EFA35C2FA5E39662D2AC48FB0F793"
+    },
+    {
+      "path": "data/app_icon.png",
+      "size": 66208,
+      "sha256": "F15C3B48684F8B8A247BD5B0DF2F9B3FC982DD1D08FFE58CE474E585D7C50DEE"
     },
     {
       "path": "data/b.tsv",
@@ -7036,8 +7066,13 @@
     },
     {
       "path": "engine_paths.py",
-      "size": 2776,
-      "sha256": "7C2382F1C865826DF2ACB98CFE12BE2FE74CF2ED40DC3204FD81C9254BDA5B7B"
+      "size": 3149,
+      "sha256": "6690BFCA8EB3D03068A84E7F8337EC21F859FFB2598164D4A00DDAB596E4D369"
+    },
+    {
+      "path": "engine_picker_worker.py",
+      "size": 1359,
+      "sha256": "97A3BC80313B60A50DE98E7F46447611C09F49AB00754FD193F04A0236031493"
     },
     {
       "path": "game_clock.py",
@@ -7085,6 +7120,11 @@
       "sha256": "EDA82BE13054DF5803C452C7F9A7D14F7A849066AD536E9B92807649B379EDDE"
     },
     {
+      "path": "platform_support.py",
+      "size": 2888,
+      "sha256": "568FEE73599E0504B599FFFF898B541F8C95AF09DD7BFCC9BDA62D84E2D16BC5"
+    },
+    {
       "path": "position_analysis.py",
       "size": 12691,
       "sha256": "740E25461823E7376A5116D41292E51EC219AA8D175E1E694F681791E461C7B1"
@@ -7106,13 +7146,13 @@
     },
     {
       "path": "The Ascension Advanced Chess.exe",
-      "size": 3332257,
-      "sha256": "61194ECB40BD7FC4DA5BA32EDDCBA9AB8CBB775BE25FBCD52D63C1FC6D555812"
+      "size": 3437174,
+      "sha256": "F3D05128220ED1642F2F2CD42CDE7A28E5EC394F29E5AB6119D76CD1E856E5E3"
     },
     {
       "path": "TODO.txt",
-      "size": 97,
-      "sha256": "194A45B616066044304E23025440B838FAB892D6EEB8FD0B2A216A3D85DD1A90"
+      "size": 714,
+      "sha256": "F91E1E93EB9BCA6C4A3233AEDAAB5013D064D1422502A48C501348AE6ABD6F97"
     },
     {
       "path": "UPGRADE_CHECKLIST.txt",

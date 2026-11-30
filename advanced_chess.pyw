@@ -74,6 +74,10 @@ sys.excepthook = _advanced_crash_hook
 pygame.mixer.pre_init(44100, -16, 1, 512)
 pygame.init()
 
+APP_ICON_PATH = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) / "data/app_icon.png"
+APP_ICON = pygame.image.load(APP_ICON_PATH)
+pygame.display.set_icon(APP_ICON)
+
 # Stable virtual canvas. The game draws here first, then scales to the real window.
 VW, VH = 1180, 880
 MIN_WINDOW_W, MIN_WINDOW_H = 920, 660
