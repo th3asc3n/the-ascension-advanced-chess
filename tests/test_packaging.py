@@ -42,6 +42,7 @@ class PackagingTests(unittest.TestCase):
                          "_internal/pygame/typing.pyi", "_internal/pygame/py.typed",
                          "_internal/pygame/tests/test.py", "_internal/pygame/docs/index.html",
                          "_internal/data/fonts/DejaVuSans.ttf",
+                         "LICENSES/native-linux-only/COPYING", "LICENSES/macos-only/LICENSE", "LICENSES/DejaVu-2.37/LICENSE",
                          "_internal/_tcl_data/tzdata/America/New_York", "_internal/api-ms-win-test.dll"):
                 self.write(root, name, b"PRIVATE_OR_REDUNDANT_CANARY")
             for name in ("_internal/SDL2.dll", "_internal/pygame/SDL2.dll"):

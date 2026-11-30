@@ -108,5 +108,10 @@ def windows_files(root):
     for path in sorted((root / "LICENSES").rglob("*")):
         if path.is_file():
             relative = path.relative_to(root)
+            # These notices cover libraries/fonts used only by the native ports.
+            # Their complete notices remain in the source and native packages.
+            category = relative.parts[1]
+            if category.startswith(("native-", "macos-")) or category == "DejaVu-2.37":
+                continue
             checked_file(root, relative)
             yield relative
