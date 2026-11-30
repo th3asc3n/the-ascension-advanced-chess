@@ -1,6 +1,12 @@
 name: macOS and Linux native builds
 on:
   workflow_dispatch:
+    inputs:
+      platforms:
+        description: Native build targets
+        type: choice
+        options: [all, macos]
+        default: all
   push:
     branches: [native-desktop]
 permissions:
@@ -13,13 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: ubuntu-22.04
-            name: linux-x64
-          - runner: macos-15
-            name: macos-arm64
-          - runner: macos-15-intel
-            name: macos-x64
+        include: ${{ fromJSON(inputs.platforms == 'macos' && '[{"runner":"macos-15","name":"macos-arm64"},{"runner":"macos-15-intel","name":"macos-x64"}]' || '[{"runner":"ubuntu-22.04","name":"linux-x64"},{"runner":"macos-15","name":"macos-arm64"},{"runner":"macos-15-intel","name":"macos-x64"}]') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 35
     env:

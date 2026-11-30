@@ -11,7 +11,9 @@ Gatekeeper approval certification.
 - macOS Apple Silicon: choose macos-arm64-unsigned-preview.zip.
 - macOS Intel: choose macos-x64-unsigned-preview.zip.
 - Linux x64: choose linux-x64.tar.gz. The baseline is Ubuntu 22.04 x64.
-- Complete native corresponding source: choose native-source.zip on the same release.
+- Mac Ivory King revision: use source.zip plus macos-icon-source-update.zip on the
+  same release. See MACOS_ICON_BUILDING.md for exact names, hashes and extraction.
+- Unchanged Linux build: its complete corresponding source remains native-source.zip.
 
 Keep the extracted package together. On macOS open The Ascension Advanced
 Chess.app. On Linux run the executable inside the The Ascension Advanced Chess
@@ -20,6 +22,11 @@ directory. Settings are written outside the application: macOS uses
 uses $XDG_CONFIG_HOME/the-ascension-advanced-chess/settings.json, defaulting to
 ~/.config. New profiles start at 900 with clocks Off. The Windows portable settings
 location is unchanged.
+
+The Mac Ivory King build generates an ICNS from the approved original artwork
+using Apple's iconutil, embeds it before ad-hoc signing and validates its decoded
+256-pixel representation against the window icon. Both source archives listed
+in MACOS_ICON_BUILDING.md must remain available for this Mac revision.
 
 Native UCI engines must match the operating system and CPU. Put extracted engines
 and companion resources under engines beside the Mac app bundle or the Linux

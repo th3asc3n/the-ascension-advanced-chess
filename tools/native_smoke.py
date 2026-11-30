@@ -51,6 +51,10 @@ def verify(game,out,restart=False):
             return
         assert game.elo_slider.elo()==900
         passed('Fresh native profile defaults to ELO 900 with clocks Off')
+        icon=pygame.image.load(game.APP_ICON_PATH)
+        assert icon.get_size()==(256,256)
+        assert pygame.image.tobytes(game.APP_ICON,'RGBA')==pygame.image.tobytes(icon,'RGBA')
+        passed('Compiled app window uses the approved Ivory King icon')
         font=game.get_fonts(80)[0]
         assert all(m is not None for m in font.metrics('♔♕♖♗♘♙♚♛♜♝♞♟'))
         passed('Bundled font renders all twelve chess pieces')

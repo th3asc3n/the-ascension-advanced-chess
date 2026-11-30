@@ -11,6 +11,7 @@ import sys
 import tarfile
 
 ROOT=Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
 WORK=ROOT/'.build/native';OUT=ROOT/'dist/native'
 NAME='The Ascension Advanced Chess'
 
@@ -34,7 +35,9 @@ def build():
           '--paths',ROOT,'--paths',source,'--hidden-import','native_ui_checks',
           '--add-data',str(ROOT/'data')+os.pathsep+'data',source/'native_entry.py']
     if sys.platform=='darwin':
-        args[3:3]=['--windowed','--osx-bundle-identifier','biz.theascension.advancedchess']
+        from tools.make_app_icon import generate_macos
+        mac_icon=generate_macos(WORK/'Ivory King.icns')
+        args[3:3]=['--windowed','--icon',mac_icon,'--osx-bundle-identifier','biz.theascension.advancedchess']
         spec_args=[];skip=False
         for argument in args[3:]:
             if skip:skip=False;continue
@@ -64,6 +67,10 @@ def build():
         metadata=plistlib.loads((bundle/'Contents/Info.plist').read_bytes())
         assert metadata['CFBundleShortVersionString']==metadata['CFBundleVersion']=='1.1.2'
         assert metadata['NSHumanReadableCopyright']=='© 2026 The Ascension'
+        icon_name=metadata['CFBundleIconFile']
+        bundled_icon=bundle/'Contents/Resources'/icon_name
+        assert bundled_icon.is_file() and digest(bundled_icon)==digest(mac_icon)
+        run('codesign','--verify','--deep','--strict',bundle)
     reportdir=WORK/'checks'
     env=dict(os.environ,SDL_VIDEODRIVER='dummy',SDL_AUDIODRIVER='dummy',PYGAME_HIDE_SUPPORT_PROMPT='1')
     run(executable,'--native-report',reportdir,'--engine-fixture',engine,env=env)
@@ -85,6 +92,8 @@ def build():
     shutil.copytree(bundle,package/bundle.name if sys.platform=='darwin' else package,symlinks=True,dirs_exist_ok=True)
     for name in ('LICENSE','COPYRIGHT.txt','THIRD_PARTY_NOTICES.md','ENGINE_GUIDE.md','DISTRIBUTING.md','BUILDING.md','NATIVE_BUILDING.md'):
         shutil.copy2(ROOT/name,package/name)
+    if sys.platform=='darwin':
+        shutil.copy2(ROOT/'MACOS_ICON_BUILDING.md',package/'MACOS_ICON_BUILDING.md')
     shutil.copytree(ROOT/'LICENSES',package/'LICENSES',dirs_exist_ok=True)
     system_packages={}
     if sys.platform=='linux':
@@ -109,7 +118,12 @@ def build():
         instructions+='Unsigned preview: no Apple Developer ID signature or notarization.\nTested on a GitHub macOS runner; physical Mac/Gatekeeper approval is not certified.\nKeep this folder together. Open the .app to play.\nSettings: ~/Library/Application Support/The Ascension Advanced Chess/settings.json\n'
     else:
         instructions+='Linux x64 portable build. Run ./"The Ascension Advanced Chess"\nBuilt/tested on Ubuntu 22.04. Other distributions/desktop combinations need verification.\nSettings: $XDG_CONFIG_HOME/the-ascension-advanced-chess/settings.json (default ~/.config).\n'
-    instructions+='\nUse a trusted native UCI engine for this OS/CPU; Windows .exe files do not run here.\nNo external chess engine or personal settings are included.\nComplete corresponding source: the-ascension-advanced-chess-v1.1.2-native-source.zip\nhttps://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.2\nGPL-3.0-or-later; see LICENSE, LICENSES and accompanying corresponding source.\n'
+    instructions+='\nUse a trusted native UCI engine for this OS/CPU; Windows .exe files do not run here.\nNo external chess engine or personal settings are included.\n'
+    if sys.platform=='darwin':
+        instructions+='Complete corresponding source is supplied in TWO archives on this release:\n1. the-ascension-advanced-chess-v1.1.2-source.zip (full source/dependency base)\n2. the-ascension-advanced-chess-v1.1.2-macos-icon-source-update.zip (matching Mac source update)\nSee MACOS_ICON_BUILDING.md for exact hashes and how to reconstruct the source.\nRetain both archives when redistributing.\n'
+    else:
+        instructions+='Complete corresponding source: the-ascension-advanced-chess-v1.1.2-native-source.zip\n'
+    instructions+='https://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.2\nGPL-3.0-or-later; see LICENSE, LICENSES and accompanying corresponding source.\n'
     (package/'README.txt').write_text(instructions,encoding='utf-8')
     if sys.platform=='darwin':
         artifact=OUT/(prefix+'.zip')
@@ -129,6 +143,9 @@ def build():
                'runtime_libraries':libraries,'system_packages':system_packages,'native_checks':report['checks'],
                'native_window_check':json.loads((reportdir/'native-window.json').read_text(encoding='utf-8')),
                'personal_settings_or_engines_bundled':False}
+    if sys.platform=='darwin':
+        inventory['bundle_icon']={'name':icon_name,'sha256':digest(bundled_icon),'approved_artwork':'B - Ivory King',
+                                  'iconutil_roundtrip':'passed','ad_hoc_signature_verified':True}
     (OUT/(prefix+'.json')).write_text(json.dumps(inventory,indent=2),encoding='utf-8')
     shutil.copytree(reportdir,OUT/(prefix+'-checks'),dirs_exist_ok=True,ignore=shutil.ignore_patterns('settings.json'))
     print(json.dumps({k:v for k,v in inventory.items() if k not in ('runtime_libraries','native_checks')},indent=2),flush=True)

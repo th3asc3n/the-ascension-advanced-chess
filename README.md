@@ -33,9 +33,12 @@ ID signature or notarization. Each native target passed automated source and
 compiled application checks on a remote Mac or Linux runner; physical-device
 installation and other Linux distributions need further testing.
 
-The matching **native-source.zip**, **SHA256SUMS_NATIVE.txt** and
-**NATIVE_RELEASE.json** are on the [v1.1.2 release page](https://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.2).
-The native source archive includes exact dependency sources and build scripts.
+The Mac Ivory King revision uses **source.zip** plus **macos-icon-source-update.zip**,
+listed with exact names and checksums in [MACOS_ICON_BUILDING.md](MACOS_ICON_BUILDING.md).
+Both are on the [v1.1.2 release page](https://github.com/th3asc3n/the-ascension-advanced-chess/releases/tag/v1.1.2).
+The unchanged Linux build remains paired with **native-source.zip**,
+**SHA256SUMS_NATIVE.txt** and **NATIVE_RELEASE.json**. The source archives include
+the original dependency sources and build scripts.
 See [NATIVE_BUILDING.md](NATIVE_BUILDING.md) for settings locations, native engine
 requirements and build instructions. Windows files remain unchanged. Android
 and Google Play are recorded in [TODO.txt](TODO.txt) for later.

@@ -31,3 +31,10 @@ internal handoffs, logs, Git history and local engine paths are absent. Publish
 both release ZIPs and matching SHA256SUMS.txt together. Record the tested commit.
 
 Reference: https://www.gnu.org/licenses/gpl-3.0.html (sections 4, 5 and 6).
+
+For the Mac Ivory King revision, complete source is the pinned full source base
+plus macos-icon-source-update.zip, both on the same release page. Follow
+MACOS_ICON_BUILDING.md and retain BOTH archives. Do not delete or replace that
+pinned source base while the corresponding Mac binaries remain available; a
+future Windows update must preserve the base or republish complete matching Mac
+source. The old native-source.zip stays paired with the unchanged Linux build.
